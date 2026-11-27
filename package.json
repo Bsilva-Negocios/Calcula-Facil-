@@ -1,0 +1,1 @@
+{"name":"calcula-facil-convenios","version":"1.0.0","private":true,"scripts":{"usuarios":"node tools/criar-usuarios.js"}}

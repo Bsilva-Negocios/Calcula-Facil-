@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calcula Fácil Convênios</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f1f5fc;--sf:#fff;--tx:#101c36;--mu:#55637f;--bd:#d3dcf0;--ac:#1d4ed8;--acs:#e6eefc;--btx:#fff;--or:#d9620b;--ors:#fff1e3;--ort:#9a3f05;--wa:#6b4a00;--was:#fff4cc;--er:#a02a2a;--ers:#f8dcdc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1426;--sf:#111d36;--tx:#e8eefb;--mu:#a3b2d1;--bd:#26385f;--ac:#7aa7ff;--acs:#16284d;--btx:#0b1426;--or:#fb923c;--ors:#3a2410;--ort:#fdba74;--wa:#f5d27a;--was:#3a2f0f;--er:#f0a0a0;--ers:#3c1e1e}}
+:root[data-theme="dark"]{--bg:#0b1426;--sf:#111d36;--tx:#e8eefb;--mu:#a3b2d1;--bd:#26385f;--ac:#7aa7ff;--acs:#16284d;--btx:#0b1426;--or:#fb923c;--ors:#3a2410;--ort:#fdba74;--wa:#f5d27a;--was:#3a2f0f;--er:#f0a0a0;--ers:#3c1e1e}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px 14px 40px}
+.top{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1d4ed8,#1e3a8a);color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:14px}
+.top svg{flex:none}.top h1{margin:0;font-size:1.45rem;line-height:1.15}.top h1 b{color:#fdba74}.top p{margin:2px 0 0;font-size:.9rem;opacity:.88}
+h2{font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--mu);margin:0 0 16px}
+section{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--mu);margin-bottom:3px}
+input,select,button{font:inherit;color:var(--tx)}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+#margem{font-size:1.25rem;font-weight:700;border-color:var(--ac)}
+.btn{background:var(--ac);color:var(--btx);border:1px solid var(--ac);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+.btn.s{background:transparent;color:var(--ac)}.btn.or{background:var(--or);border-color:var(--or);color:var(--btx)}.btn.os{background:transparent;color:var(--ort);border-color:var(--or)}
+.msg{padding:10px 12px;border-radius:10px;margin:12px 0 0;font-size:.93rem}
+.msg.w{background:var(--was);color:var(--wa)}.msg.e{background:var(--ers);color:var(--er)}.msg.i{background:var(--acs);color:var(--ac)}
+.hls{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:14px}
+.hc{border:1px solid var(--bd);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;background:var(--sf)}
+.hc.p{background:linear-gradient(135deg,#1d4ed8,#1e3a8a);color:#fff;border:0}
+.hc small{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.8}
+.hc strong{font-size:1.75rem;line-height:1.2}.hc:not(.p) strong{color:var(--ort)}.hc span{font-size:.88rem;opacity:.9}
+.rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.rh h2{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.bk{border:1px solid var(--bd);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.bh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:10px 14px;background:var(--acs);color:var(--ac)}.bh strong{font-size:1.7rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:1.1}
+.chip{font-size:.78rem;font-weight:700;background:var(--sf);color:var(--ac);border:1px solid var(--ac);border-radius:99px;padding:1px 10px}
+.bk .msg{margin:0;border-radius:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;padding:12px}
+.oc{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--sf)}
+.oc.best{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac) inset}.oc.rt{border-top:4px solid var(--or)}.oc.off{opacity:.6;background:transparent}
+.oh{display:flex;justify-content:space-between;gap:6px;font-size:.82rem;color:var(--mu)}.oh b{color:var(--tx);font-size:1rem}
+.ov{font-size:1.3rem;font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums;margin:2px 0}.oc.off .ov{color:var(--mu)}
+.om{font-size:.78rem;color:var(--mu)}.os{font-size:.82rem;margin-top:2px}
+.bd{display:inline-block;font-size:.7rem;font-weight:700;border-radius:99px;padding:1px 8px;margin:6px 4px 0 0}
+.bd.p{background:var(--ac);color:var(--btx)}.bd.r{background:var(--ors);color:var(--ort);border:1px solid var(--or)}
+.hist{list-style:none;margin:0;padding:0}.hist li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.x{background:none;border:0;color:var(--er);cursor:pointer}
+.opt{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:-4px 0 12px}.opt input{width:auto}.opt select{width:auto}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#101c36;color:#fff;padding:8px 18px;border-radius:99px;font-weight:700;z-index:9}
+.hid{margin-top:4px;font-size:.88rem;color:var(--mu)}.hid summary{cursor:pointer;font-weight:600}.hid ul{margin:6px 0 0;padding-left:18px}
+.pinfo{display:none}
+@media print{body{background:#fff;color:#000}.noprint,.acts,.top p,.toast{display:none!important}.pinfo{display:block;margin:0 0 10px}section{border:0;padding:0}.bk,.oc,.hc{break-inside:avoid}.top{background:none;color:#000;padding:0}.top h1 b{color:#c2540a}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><svg width="46" height="46" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#f28c28"/><rect x="10" y="8" width="24" height="28" rx="4" fill="#fff"/><rect x="13" y="11" width="18" height="7" rx="2" fill="#1d4ed8"/><g fill="#1d4ed8"><circle cx="15" cy="24" r="2"/><circle cx="22" cy="24" r="2"/><circle cx="29" cy="24" r="2"/><circle cx="15" cy="31" r="2"/><circle cx="22" cy="31" r="2"/></g><rect x="26.5" y="29" width="5" height="4" rx="1.5" fill="#f28c28"/></svg><div><h1>Calcula <b>Fácil</b> Convênios</h1><p>Informe a margem e compare os bancos, só com as opções que atendem ao roteiro.</p></div></div>
+
+<section class="noprint">
+<h2>Simulação</h2>
+<div class="g">
+<div><label for="margem">Margem (R$)</label><input id="margem" inputmode="decimal" placeholder="0,00" autocomplete="off"></div>
+<div><label for="nasc">Data de nascimento</label><input id="nasc" type="date"></div>
+<div><label for="nome">Nome do cliente</label><input id="nome" placeholder="Nome do cliente" autocomplete="off"></div>
+<div><label for="conv">Convênio</label><select id="conv"><option value="gov-ba">GOV. Bahia</option><option value="tjba">Tribunal de Justiça (TJBA)</option><option value="ssa">Prefeitura de Salvador</option><option value="siape">SIAPE (federal)</option></select></div>
+<div><label for="bco">Banco</label><select id="bco"><option value="0">Todos os bancos</option><option value="Daycoval">Daycoval</option><option value="Digio">Digio</option><option value="BTW">BTW</option><option value="Safra">Safra</option></select></div>
+<div><label for="tipo">Tipo de servidor</label><select id="tipo"><option value="e">Estatutário ativo</option><option value="a">Aposentado</option><option value="p">Pensionista</option><option value="r">Contratado (REDA)</option><option value="c">Comissionado (sem vínculo com o estado)</option></select></div>
+<div><label for="data">Data do contrato</label><input id="data" type="date"></div>
+<div><label for="pz">Prazo</label><select id="pz"><option value="0">Todos os prazos</option></select></div>
+<div id="catw" hidden><label for="cat">Categoria REDA (limite de parcela no BTW)</label><select id="cat"><option value="0">Não informada</option><option value="1074.71">Educação e Enfermeiros (até R$ 1.074,71)</option><option value="748.11">Técnicos de Enfermagem e Administrativos (até R$ 748,11)</option><option value="1693.11">Médicos (até R$ 1.693,11)</option></select></div>
+<div id="fimw" hidden><label for="fim">Fim do contrato de trabalho</label><input id="fim" type="date"></div>
+</div>
+<div class="opt" style="margin:12px 0 0"><label class="opt" style="margin:0"><input type="checkbox" id="so"> Só as tabelas de melhor rentabilidade ($$)</label><button class="btn s" id="limpar" type="button">Limpar</button></div>
+<div id="avisos"></div>
+</section>
+
+<section>
+<div id="pinfo" class="pinfo"></div>
+<div id="hl"></div>
+<div class="rh"><h2>Resultado</h2><div class="acts"><button class="btn" id="salvar">Salvar</button><button class="btn or" id="zap">Enviar no WhatsApp</button><button class="btn os" id="copiar">Copiar para o cliente</button><button class="btn s" id="imprimir">Imprimir / PDF</button></div></div>
+<div id="res"></div>
+</section>
+<div id="toast" class="toast" hidden></div>
+
+<section class="noprint">
+<h2>Simulações salvas</h2>
+<input id="hq" placeholder="Buscar por nome do cliente" autocomplete="off" style="margin-bottom:8px">
+<ul class="hist" id="hist"></ul>
+<p class="sub" id="vazio" style="margin:0">Nenhuma simulação salva ainda.</p>
+</section>
+
+<section class="noprint">
+<h2>Regras aplicadas</h2>
+<div class="g" style="font-size:.92rem;color:var(--mu)">
+<div><label>Margem mínima (R$)</label><input id="pmin" value="20,00"></div>
+<div><label>Contrato mínimo (R$)</label><input id="cmin" value="500,00"></div>
+<div><label>TC (R$)</label><input id="tc" value="0,00"></div><div><label>Liberado mínimo no Digio · GOV. Bahia (R$)</label><input id="dmin" value="2.500,00"></div><div style="display:none"><label>Ordem de prioridade</label><input id="prio" value="BTW 120, Daycoval 120, Digio 120"></div>
+</div>
+<p class="sub" style="margin:12px 0 0;font-size:.9rem">Fator: fórmula Liberado = Parcela ÷ Fator − TC. A margem (valor da parcela) precisa ser maior que o mínimo. O fator vem da data base da contratação; fim de semana e feriado usam o próximo dia da tabela. Tabelas válidas de 16/11/2026 a 14/12/2026 (Daycoval no TJBA até 15/12/2026, BTW até 11/12/2026 Daycoval em Salvador de 17/11/2026 a 17/12/2026 e BTW no SIAPE de 19/11/2026 a 18/12/2026; PAN, Safra e Santander usam coeficiente médio da operação, igual para todas as datas). Prazo máximo: 120 meses. O Digio só atende estatutário, aposentado e pensionista, e só aparece quando o valor liberado chega ao mínimo acima. $$ marca a tabela de melhor rentabilidade quando o banco tem mais de uma tabela para o mesmo prazo. No Daycoval, REDA e comissionado precisam terminar o contrato com até 64 anos.</p>
+</section>
+</main>
+
+<script>
+var D=["2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"];
+var BG=[
+{n:"Daycoval",aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> a partir de 21 anos, contrato terminando em até 75 anos, 11 meses e 29 dias; valor máximo de R$ 300 mil (termina até 69 anos), R$ 200 mil (até 72) e R$ 100 mil (até 75)<br><strong>Prazo:</strong> máximo de 120 meses; comissionado até 24 meses<br><strong>Contratos:</strong> 4 por matrícula (Defensoria Pública: 2)<br><strong>Ticket mínimo:</strong> contrato mínimo de R$ 500,00 (parcela mínima de R$ 20,00)<br><strong>Importante:</strong> atende estatutário, aposentado e pensionista que recebem pelo Governo · atende também REDA (prazo termina 3 meses antes do fim do contrato, somente margem nova) e comissionado (termina até 64 anos) · não atende CLT nem aposentado ou pensionista do INSS · crédito na conta salário do servidor",fv:["2026-12-02","2027-01-10","2027-02-10"],t:{
+e:[[48,"T1 · 921123",[3809,3806,3803,3800,3787,3783,3780,3777,3774,3764,3761,3856,3853,3850,3840,3837,3833,3830,3827,3817],false],
+[48,"T2 · 921124",[3732,3729,3726,3723,3711,3708,3705,3702,3699,3690,3687,3777,3773,3770,3761,3758,3755,3752,3749,3740],false],
+[48,"T3 · 921125",[3656,3653,3650,3648,3636,3633,3630,3628,3625,3616,3613,3698,3695,3692,3683,3680,3678,3675,3672,3663],true],
+[48,"T4 · 921126",[3581,3578,3576,3573,3562,3559,3557,3554,3551,3543,3541,3620,3617,3614,3606,3604,3601,3598,3596,3587],false],
+[48,"T5 · 921127",[3507,3504,3501,3499,3489,3486,3484,3481,3479,3471,3469,3543,3541,3538,3530,3528,3525,3523,3520,3513],false],
+[48,"T6 · 921129",[3433,3431,3428,3426,3417,3414,3412,3410,3407,3400,3398,3467,3465,3462,3455,3453,3451,3448,3446,3439],false],
+[60,"T1 · 921123",[3429,3426,3423,3420,3408,3405,3403,3400,3397,3388,3385,3471,3468,3465,3456,3453,3450,3447,3445,3436],false],
+[60,"T2 · 921124",[3348,3345,3342,3340,3329,3326,3323,3321,3318,3310,3307,3387,3385,3382,3374,3371,3368,3365,3363,3354],false],
+[60,"T3 · 921125",[3268,3265,3263,3260,3250,3247,3245,3243,3240,3232,3230,3305,3302,3300,3292,3290,3287,3284,3282,3274],false],
+[60,"T4 · 921126",[3189,3187,3184,3182,3172,3170,3168,3165,3163,3156,3153,3224,3221,3219,3212,3209,3207,3204,3202,3195],false],
+[60,"T5 · 921127",[3111,3109,3107,3104,3096,3093,3091,3089,3087,3080,3078,3143,3141,3139,3132,3130,3128,3126,3123,3117],true],
+[60,"T6 · 921129",[3034,3032,3030,3028,3020,3018,3016,3014,3012,3005,3003,3064,3062,3060,3054,3052,3050,3048,3046,3039],false],
+[60,"T7 · 921130",[2958,2956,2955,2953,2945,2943,2941,2939,2937,2932,2930,2986,2984,2982,2977,2975,2973,2971,2969,2963],false],
+[72,"T1 · 921123",[3193,3190,3187,3185,3174,3171,3168,3166,3163,3155,3152,3232,3229,3226,3218,3216,3213,3210,3207,3199],false],
+[72,"T2 · 921124",[3108,3106,3103,3101,3090,3088,3085,3083,3080,3073,3070,3145,3142,3140,3132,3129,3127,3124,3122,3114],false],
+[72,"T3 · 921125",[3025,3022,3020,3018,3008,3006,3003,3001,2999,2992,2989,3059,3056,3054,3047,3045,3042,3040,3037,3030],false],
+[72,"T4 · 921126",[2942,2940,2938,2936,2927,2925,2922,2920,2918,2912,2909,2974,2972,2970,2963,2961,2959,2956,2954,2948],false],
+[72,"T5 · 921127",[2861,2859,2857,2855,2847,2844,2842,2840,2838,2832,2830,2890,2888,2886,2880,2878,2876,2874,2872,2866],true],
+[72,"T6 · 921129",[2781,2779,2777,2775,2767,2765,2764,2762,2760,2754,2752,2808,2806,2804,2798,2797,2795,2793,2791,2785],false],
+[72,"T7 · 921130",[2701,2700,2698,2696,2689,2687,2686,2684,2682,2677,2675,2727,2725,2723,2718,2716,2715,2713,2711,2706],false],
+[84,"T1 · 921123",[3038,3035,3033,3030,3020,3017,3015,3012,3010,3002,3000,3075,3072,3070,3062,3060,3057,3054,3052,3044],false],
+[84,"T2 · 921124",[2950,2947,2945,2943,2933,2931,2928,2926,2924,2916,2914,2985,2982,2980,2973,2970,2968,2965,2963,2956],false],
+[84,"T3 · 921125",[2863,2861,2858,2856,2847,2845,2843,2841,2838,2832,2830,2895,2893,2891,2884,2882,2880,2877,2875,2868],false],
+[84,"T4 · 921126",[2777,2775,2773,2771,2763,2761,2759,2757,2754,2748,2746,2807,2805,2803,2797,2795,2793,2791,2788,2782],false],
+[84,"T5 · 921127",[2693,2691,2689,2687,2679,2677,2675,2673,2672,2666,2664,2720,2718,2717,2711,2709,2707,2705,2703,2697],false],
+[84,"T6 · 921129",[2609,2607,2606,2604,2597,2595,2593,2591,2590,2584,2583,2635,2633,2631,2626,2624,2622,2621,2619,2613],true],
+[84,"T7 · 921130",[2527,2525,2524,2522,2516,2514,2512,2511,2509,2504,2503,2551,2549,2547,2542,2541,2539,2537,2536,2531],false],
+[84,"T8 · 921132",[2486,2485,2483,2482,2475,2474,2472,2471,2469,2464,2463,2509,2507,2506,2501,2500,2498,2496,2495,2490],false],
+[84,"T9 · 921133",[2446,2445,2443,2442,2436,2434,2433,2431,2430,2425,2424,2468,2466,2465,2460,2459,2457,2456,2454,2450],false],
+[96,"T1 · 921123",[2933,2930,2928,2925,2915,2913,2910,2908,2905,2898,2896,2968,2966,2963,2956,2953,2951,2948,2946,2939],false],
+[96,"T2 · 921124",[2841,2839,2837,2834,2825,2823,2821,2818,2816,2809,2807,2875,2873,2870,2863,2861,2859,2856,2854,2847],false],
+[96,"T3 · 921125",[2751,2749,2747,2745,2736,2734,2732,2730,2728,2722,2719,2782,2780,2778,2772,2770,2767,2765,2763,2757],false],
+[96,"T4 · 921126",[2663,2661,2659,2657,2649,2647,2645,2643,2641,2635,2633,2691,2689,2687,2681,2679,2677,2675,2673,2667],false],
+[96,"T5 · 921127",[2575,2573,2571,2569,2562,2560,2558,2557,2555,2549,2548,2602,2600,2598,2592,2590,2589,2587,2585,2579],false],
+[96,"T6 · 921129",[2489,2487,2485,2484,2477,2475,2473,2472,2470,2465,2463,2513,2511,2510,2505,2503,2501,2499,2498,2493],true],
+[96,"T7 · 921130",[2403,2402,2400,2399,2393,2391,2390,2388,2386,2382,2380,2426,2424,2423,2418,2417,2415,2413,2412,2407],false],
+[96,"T8 · 921132",[2361,2360,2358,2357,2351,2350,2348,2347,2345,2341,2339,2383,2381,2380,2375,2374,2372,2371,2370,2365],false],
+[96,"T9 · 921133",[2320,2318,2317,2315,2310,2308,2307,2306,2304,2300,2298,2340,2339,2337,2333,2332,2330,2329,2327,2323],false],
+[96,"T10 · 921134",[2278,2277,2276,2274,2269,2267,2266,2265,2263,2259,2258,2298,2297,2295,2291,2290,2288,2287,2286,2282],false],
+[120,"T1 · 921123",[2807,2805,2802,2800,2791,2788,2786,2784,2781,2774,2772,2841,2839,2837,2830,2827,2825,2822,2820,2813],false],
+[120,"T2 · 921124",[2711,2709,2706,2704,2695,2693,2691,2689,2687,2680,2678,2743,2740,2738,2732,2729,2727,2725,2723,2716],false],
+[120,"T3 · 921125",[2616,2614,2612,2610,2601,2599,2597,2595,2593,2587,2585,2645,2643,2641,2635,2633,2631,2629,2627,2621],false],
+[120,"T4 · 921126",[2522,2520,2518,2516,2508,2507,2505,2503,2501,2495,2494,2549,2547,2545,2539,2537,2536,2534,2532,2526],false],
+[120,"T5 · 921127",[2429,2427,2425,2423,2417,2415,2413,2411,2410,2405,2403,2454,2452,2450,2445,2443,2442,2440,2438,2433],false],
+[120,"T6 · 921129",[2337,2335,2334,2332,2326,2324,2323,2321,2320,2315,2313,2360,2358,2357,2352,2350,2349,2347,2346,2341],false],
+[120,"T7 · 921130",[2247,2245,2244,2242,2237,2235,2234,2232,2231,2227,2225,2268,2266,2265,2260,2259,2258,2256,2255,2250],true],
+[120,"T8 · 921132",[2202,2201,2199,2198,2192,2191,2190,2188,2187,2183,2181,2222,2221,2219,2215,2214,2212,2211,2210,2206],false],
+[120,"T9 · 921133",[2158,2157,2155,2154,2149,2147,2146,2145,2143,2139,2138,2177,2176,2174,2170,2169,2168,2166,2165,2161],false],
+[120,"T10 · 921134",[2114,2113,2111,2110,2105,2104,2103,2101,2100,2096,2095,2132,2131,2130,2126,2125,2123,2122,2121,2117],false],
+[120,"T11 · 921136",[2070,2069,2068,2067,2062,2061,2060,2058,2057,2054,2053,2088,2087,2085,2082,2081,2079,2078,2077,2073],false]],
+r:[[6,"REDA · 921139",[25218,25136,25054,24973,24649,24569,24489,24409,24330,24093,24015,26408,26322,26237,25981,25897,25812,25728,25644,25395]],
+[12,"REDA · 921139",[13626,13594,13563,13531,13405,13374,13343,13312,13281,13188,13157,14090,14057,14025,13927,13894,13862,13830,13798,13701]],
+[18,"REDA · 921139",[9804,9785,9766,9747,9671,9653,9634,9615,9597,9541,9522,10080,10061,10041,9983,9964,9945,9925,9906,9849]]],
+c:[[6,"Comiss. · 921140",[26157,26064,25972,25879,25513,25423,25332,25242,25152,24885,24797,27509,27411,27313,27023,26927,26831,26736,26641,26358]],
+[12,"Comiss. · 921140",[16070,16018,15967,15916,15714,15664,15614,15564,15514,15366,15317,16822,16769,16715,16556,16503,16451,16398,16346,16190]],
+[15,"Comiss. · 921140",[12606,12573,12541,12509,12381,12349,12317,12285,12254,12160,12128,13079,13046,13012,12912,12879,12846,12813,12780,12682]],
+[18,"Comiss. · 921140",[10642,10618,10595,10571,10476,10452,10429,10405,10382,10312,10288,10992,10968,10943,10869,10845,10820,10796,10772,10699]],
+[24,"Comiss. · 921140",[8455,8439,8423,8406,8342,8326,8310,8294,8278,8230,8214,8694,8677,8660,8610,8594,8577,8561,8544,8495]]]}},
+{n:"Digio",aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> de 18 a 79 anos na contratação; até 69 anos: R$ 250 mil em até 120 meses, reduzindo com a idade até R$ 10 mil em 12 meses aos 79 anos<br><strong>Prazo:</strong> máximo de 120 meses (não há coeficiente de 108 meses)<br><strong>Contratos:</strong> 4 por matrícula<br><strong>Ticket mínimo:</strong> R$ 2.500,00 (abaixo disso o Digio não aparece)<br><strong>Importante:</strong> não atende pensionista com menos de 26 anos, comissionado, REDA, contratado por prazo determinado nem contrato especial",fv:["2026-12-02","2027-01-10","2027-02-10"],t:{e:[
+[36,"012313",[4264,4260,4257,4254,4241,4238,4235,4231,4228,4219,4215,4311,4307,4304,4294,4291,4288,4285,4281,4272],true],
+[48,"012313",[3581,3578,3576,3573,3562,3559,3557,3554,3551,3543,3541,3620,3617,3615,3606,3604,3601,3598,3596,3587],true],
+[60,"012313",[3189,3187,3184,3182,3172,3170,3168,3165,3163,3156,3153,3224,3221,3219,3212,3209,3207,3204,3202,3195],true],
+[72,"012313",[2942,2940,2938,2936,2927,2925,2922,2920,2918,2911,2909,2974,2972,2970,2963,2961,2959,2956,2954,2947],true],
+[84,"012313",[2777,2775,2773,2771,2763,2761,2759,2756,2754,2748,2746,2807,2805,2803,2797,2795,2793,2790,2788,2782],true],
+[96,"012313",[2663,2661,2659,2657,2649,2647,2645,2643,2641,2635,2633,2691,2689,2687,2681,2679,2677,2675,2673,2667],false],
+[120,"012314",[2521,2520,2518,2516,2508,2506,2505,2503,2501,2495,2493,2549,2547,2545,2539,2537,2535,2534,2532,2526],false],
+[96,"012315",[2575,2573,2571,2569,2562,2560,2558,2557,2555,2549,2548,2601,2600,2598,2592,2590,2589,2587,2585,2579],false],
+[120,"012315",[2429,2427,2425,2423,2417,2415,2413,2411,2410,2405,2403,2454,2452,2450,2445,2443,2441,2440,2438,2433],false],
+[96,"012316 · SUPREV",[2489,2487,2485,2483,2477,2475,2473,2472,2470,2465,2463,2513,2511,2510,2505,2503,2501,2499,2498,2493],true],
+[120,"012316 · SUPREV",[2337,2335,2334,2332,2326,2324,2323,2321,2320,2315,2313,2360,2358,2357,2352,2350,2349,2347,2346,2341],true],
+[96,"012317",[2446,2444,2443,2441,2434,2433,2431,2430,2428,2423,2422,2469,2468,2466,2461,2460,2458,2456,2455,2450],false],
+[120,"012318",[2247,2245,2244,2242,2237,2235,2234,2232,2231,2227,2225,2268,2266,2265,2260,2259,2258,2256,2255,2250],false],
+[96,"012319",[2320,2318,2317,2315,2310,2308,2307,2305,2304,2300,2298,2340,2339,2337,2333,2332,2330,2329,2327,2323],false],
+[120,"012319",[2158,2157,2155,2154,2149,2147,2146,2145,2143,2139,2138,2177,2176,2174,2170,2169,2168,2166,2165,2161],false]]}},
+{n:"BTW",info:"Não consulta SRCC e NMP",aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> a partir de 21 anos, contrato terminando em até 79 anos, 11 meses e 29 dias; até 120 meses conforme a faixa etária (valor máximo de R$ 150 mil a R$ 30 mil)<br><strong>Prazo:</strong> máximo de 120 meses; REDA até 18 meses<br><strong>Contratos:</strong> até 4 por matrícula na mesma consignatária<br><strong>Ticket mínimo:</strong> R$ 1.000,00 para estatutário<br><strong>Importante:</strong> não consulta SRCC e NMP · margem legal de 33% (a Lecca usa 100% da margem livre) · crédito na conta onde o servidor recebe o salário · não atende pensionista com menos de 26 anos, celetista, estagiário, contratado por prazo determinado, contrato especial nem servidor que contribui para o INSS · cargo Coordenador VI não é elegível",fv:["2026-12-03","2027-01-12","2027-02-12"],t:{e:[
+[36,"Normal · 001614 (c/ seguro: 001643)",[4860,4850,4850,4840,4820,4820,4810,4810,4800,4790,4780,4780,4930,4920,4910,4900,4900,4890,4890],true],
+[48,"Normal · 001613 (c/ seguro: 001642)",[4210,4200,4200,4190,4180,4170,4170,4160,4160,4150,4140,4140,4260,4260,4250,4240,4240,4230,4230],true],
+[60,"Normal · 001612 (c/ seguro: 001641)",[3480,3470,3470,3470,3450,3450,3450,3450,3440,3430,3430,3430,3520,3510,3500,3500,3500,3490,3490],true],
+[72,"Normal · 001611 (c/ seguro: 001640)",[3200,3200,3190,3190,3180,3180,3170,3170,3170,3160,3160,3150,3230,3230,3220,3220,3220,3220,3210],true],
+[84,"Normal · 001606 (c/ seguro: 001635)",[3040,3040,3040,3040,3020,3020,3020,3020,3010,3010,3000,3000,3080,3080,3070,3060,3060,3060,3060],true],
+[84,"Flex 1 · 001607 (c/ seguro: 001636)",[2950,2950,2950,2950,2940,2940,2930,2930,2930,2920,2920,2920,2990,2980,2980,2970,2970,2970,2970],false],
+[84,"Flex 2 · 001608 (c/ seguro: 001637)",[2870,2870,2860,2860,2850,2850,2850,2850,2840,2840,2830,2830,2900,2900,2890,2890,2880,2880,2880],false],
+[84,"Flex 3 · 001609 (c/ seguro: 001638)",[2780,2780,2780,2780,2770,2760,2760,2760,2760,2750,2750,2750,2810,2810,2800,2800,2800,2790,2790],false],
+[84,"Flex 4 · 001610 (c/ seguro: 001639)",[2700,2690,2690,2690,2680,2680,2680,2680,2680,2670,2670,2670,2720,2720,2710,2710,2710,2710,2710],false],
+[96,"Flex 2 · 001599 (c/ seguro: 001628)",[2760,2750,2750,2750,2740,2740,2740,2730,2730,2730,2720,2720,2780,2780,2780,2770,2770,2770,2770],false],
+[96,"Flex 3 · 001600 (c/ seguro: 001629)",[2670,2660,2660,2660,2650,2650,2650,2650,2640,2640,2640,2630,2690,2690,2690,2680,2680,2680,2680],false],
+[96,"Normal · 002107 (c/ seguro: 001626)",[2940,2930,2930,2930,2920,2920,2920,2910,2910,2900,2900,2900,2970,2970,2960,2960,2960,2950,2950],true],
+[96,"Flex 1 · 002108 (c/ seguro: 001627)",[2850,2840,2840,2840,2830,2830,2830,2820,2820,2810,2810,2810,2880,2870,2870,2870,2860,2860,2860],false],
+[96,"Flex 4 · 002109 (c/ seguro: 001630)",[2580,2580,2570,2570,2570,2560,2560,2560,2560,2550,2550,2550,2600,2600,2600,2590,2590,2590,2590],false],
+[96,"Flex 5 · 002110 (c/ seguro: 001631)",[2510,2510,2510,2500,2500,2500,2490,2490,2490,2490,2480,2480,2530,2530,2530,2520,2520,2520,2520],false],
+[96,"Flex 6 · 002111 (c/ seguro: 001632)",[2470,2460,2460,2460,2450,2450,2450,2450,2450,2440,2440,2440,2490,2490,2480,2480,2480,2480,2480],false],
+[96,"Flex 7 · 002112 (c/ seguro: 001633)",[2420,2420,2420,2420,2410,2410,2410,2410,2410,2400,2400,2400,2440,2440,2440,2440,2440,2430,2430],false],
+[96,"Flex 8 · 002113 (c/ seguro: 001634)",[2380,2380,2380,2380,2370,2370,2370,2370,2360,2360,2360,2360,2400,2400,2400,2390,2390,2390,2390],false],
+[120,"Flex 3 · 001589 (c/ seguro: 002117)",[2620,2620,2620,2610,2610,2600,2600,2600,2600,2590,2590,2650,2650,2650,2640,2640,2630,2630,2630],false],
+[120,"Flex 4 · 001590 (c/ seguro: 002118)",[2530,2520,2520,2520,2510,2510,2510,2510,2500,2500,2500,2550,2550,2550,2540,2540,2540,2540,2540],false],
+[120,"Flex 5 · 001591 (c/ seguro: 002119)",[2430,2430,2430,2430,2420,2420,2420,2410,2410,2410,2410,2460,2460,2450,2450,2450,2440,2440,2440],false],
+[120,"Flex 9 · 002105 (c/ seguro: 001624)",[2160,2160,2160,2160,2150,2150,2150,2150,2150,2140,2140,2140,2180,2180,2170,2170,2170,2170,2170],false],
+[120,"Normal · 002099 (c/ seguro: 002114)",[2810,2810,2810,2800,2800,2790,2790,2790,2790,2780,2780,2770,2840,2840,2830,2830,2830,2830,2820],true],
+[120,"Flex 1 · 002100 (c/ seguro: 002115)",[2720,2710,2710,2710,2700,2700,2700,2690,2690,2680,2680,2680,2740,2740,2740,2730,2730,2730,2730],false],
+[120,"Flex 2 · 002101 (c/ seguro: 002116)",[2670,2670,2660,2660,2650,2650,2650,2650,2640,2640,2640,2630,2700,2690,2690,2690,2680,2680,2680],false],
+[120,"Flex 6 · 002102 (c/ seguro: 002120)",[2360,2360,2360,2350,2350,2350,2340,2340,2340,2340,2330,2330,2380,2380,2370,2370,2370,2370,2370],false],
+[120,"Flex 7 · 002103 (c/ seguro: 002121)",[2290,2290,2290,2290,2280,2280,2280,2280,2280,2270,2270,2270,2320,2310,2310,2310,2310,2300,2300],false],
+[120,"Flex 8 · 002104 (c/ seguro: 002122)",[2250,2250,2250,2250,2240,2240,2240,2240,2230,2230,2230,2230,2270,2270,2260,2260,2260,2260,2260],false],
+[120,"Flex 10 · 002106 (c/ seguro: 002123)",[2120,2120,2110,2110,2110,2110,2110,2100,2100,2100,2100,2100,2130,2130,2130,2130,2130,2120,2120],false]],
+r:[
+[6,"REDA · 001821, 001825 (c/ seguro: 001809, 001813, 001817)",[22620,22560,22510,22460,22250,22200,22150,22090,22040,21890,21840,21790,23320,23270,23100,23050,23000,22940,22890],true],
+[9,"REDA · 001820, 001824 (c/ seguro: 001808, 001812, 001816)",[16610,16580,16540,16500,16340,16310,16270,16230,16190,16080,16040,16000,17140,17100,16980,16940,16900,16860,16820],true],
+[9,"REDA Flex 01 · 002066, 002078, 002090 (c/ seguro: 002065, 002077, 002089)",[15780,15750,15720,15680,15560,15530,15500,15460,15430,15340,15310,15280,16210,16180,16080,16050,16010,15980,15950],false],
+[9,"REDA Flex 02 · 002074, 002086, 002098 (c/ seguro: 002073, 002085, 002097)",[15050,15030,15000,14970,14870,14840,14820,14790,14770,14690,14660,14640,15400,15380,15300,15270,15240,15220,15190],false],
+[12,"REDA · 001819, 001823 (c/ seguro: 001807, 001811, 001815)",[13680,13650,13620,13590,13460,13430,13400,13370,13340,13240,13210,13180,14110,14080,13980,13950,13920,13890,13850],true],
+[12,"REDA Flex 01 · 002064, 002076, 002088 (c/ seguro: 002063, 002075, 002087)",[12850,12830,12800,12770,12670,12650,12620,12600,12570,12490,12470,12440,13200,13180,13100,13070,13040,13020,12990],false],
+[12,"REDA Flex 02 · 002072, 002084, 002096 (c/ seguro: 002071, 002083, 002095)",[12130,12110,12090,12070,11990,11960,11940,11920,11900,11840,11820,11800,12420,12390,12330,12310,12290,12270,12240],false],
+[15,"REDA · 001818, 001822, 001826 (c/ seguro: 001806, 001810, 001814)",[11970,11940,11910,11880,11770,11750,11720,11690,11660,11580,11560,11530,12340,12310,12230,12200,12170,12140,12120],true],
+[15,"REDA Flex 01 · 002042, 002043, 002044 (c/ seguro: 002039, 002040, 002041)",[11550,11520,11500,11470,11380,11350,11330,11300,11280,11200,11180,11160,11890,11860,11790,11760,11740,11710,11680],false],
+[15,"REDA Flex 02 · 002070, 002082, 002094 (c/ seguro: 002069, 002081, 002093)",[10320,10300,10290,10270,10200,10180,10170,10150,10130,10080,10060,10050,10560,10540,10490,10470,10450,10430,10420],false],
+[18,"REDA · 001884, 001885, 001886 (c/ seguro: 001881, 001882, 001883)",[10860,10830,10810,10780,10680,10660,10630,10610,10580,10510,10490,10460,11200,11170,11090,11070,11040,11020,10990],true],
+[18,"REDA Flex 01 · 002048, 002049, 002050 (c/ seguro: 002045, 002046, 002047)",[9590,9580,9560,9540,9470,9450,9440,9420,9400,9350,9330,9320,9830,9820,9760,9740,9730,9710,9690],false],
+[18,"REDA Flex 02 · 002068, 002080, 002092 (c/ seguro: 002067, 002079, 002091)",[9180,9170,9150,9140,9080,9060,9040,9030,9010,8970,8950,8940,9390,9380,9330,9310,9300,9280,9270],false]]}},
+{n:"Safra",info:"Valores aproximados · coeficiente médio",aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> de 21 anos (aposentado a partir de 40, pensionista a partir de 50) até 75 anos, 11 meses e 29 dias ao fim do contrato; valor máximo de R$ 200 mil (até 67 anos) a R$ 20 mil (74 a 75 anos)<br><strong>Prazo:</strong> tabelas de 84 a 120 meses<br><strong>Contratos:</strong> 4 por matrícula<br><strong>Ticket mínimo:</strong> contrato mínimo de R$ 800,00<br><strong>Coeficientes:</strong> valores aproximados, coeficiente médio da operação (vale para qualquer data de contrato; confirme no banco)<br><strong>Importante:</strong> renda líquida mínima de R$ 600,00 · 12 meses de emprego (não vale para aposentados) · não atende função de confiança ou comissionado · secretarias não autorizadas: DESENBAHIA, CAR, CONDER, CERB, PRODEB, CTB, EBDA, EGBA, SEI e SEAP · soldado PM só a partir de 28 anos · risco CPF acima de R$ 100 mil: a mesa consulta o BACEN",fv:["2026-12-02","2027-01-10","2027-02-10"],t:{e:[
+[120,"Taxa 1,95%",[2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4,2277.4],true],
+[120,"Taxa 1,89%",[2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2,2224.2],false],
+[120,"Taxa 1,85%",[2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189,2189],false],
+[120,"Taxa 1,79%",[2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6,2136.6],false],
+[120,"Taxa 1,75%",[2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102,2102],false],
+[120,"Taxa 1,69%",[2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4,2050.4],false],
+[96,"Taxa 1,95%",[2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5,2430.5],true],
+[96,"Taxa 1,89%",[2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4,2380.4],false],
+[96,"Taxa 1,85%",[2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3,2347.3],false],
+[96,"Taxa 1,79%",[2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298,2298],false],
+[84,"Taxa 1,95%",[2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7,2551.7],true],
+[84,"Taxa 1,89%",[2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4,2503.4],false],
+[84,"Taxa 1,85%",[2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4,2471.4],false]]}},
+{n:"Santander",info:"Valores aproximados · coeficiente médio",aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> de 18 a 79 anos e 11 meses ao fim do contrato (pensionista a partir de 25 anos)<br><strong>Valor:</strong> máximo de R$ 260.000 por CPF<br><strong>Prazo:</strong> de 12 a 120 meses (tabela sem seguro)<br><strong>Ticket mínimo:</strong> contrato de R$ 1.000,00<br><strong>Coeficientes:</strong> valores aproximados, coeficiente médio da operação (vale para qualquer data de contrato; confirme no banco). Só a tabela sem seguro, de melhor rentabilidade, está cadastrada; para as demais tabelas, consulte o site do Santander<br><strong>Importante:</strong> não atende comissionado nem contratado (REDA) · o roteiro completo do Santander para este convênio ainda não foi cadastrado",fv:["2026-12-02","2027-01-10","2027-02-10"],t:{e:[
+[120,"Sem seguro · 860420809",[2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8,2891.8],true],
+[96,"Sem seguro · 860420809",[3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8,3017.8],true],
+[84,"Sem seguro · 860420809",[3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1,3124.1],true],
+[72,"Sem seguro · 860420809",[3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8,3280.8],true],
+[60,"Sem seguro · 860420809",[3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2,3520.2],true],
+[48,"Sem seguro · 860420809",[3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7,3906.7],true],
+[36,"Sem seguro · 860420809",[4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2,4590.2],true],
+[24,"Sem seguro · 860420809",[6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6,6017.6],true],
+[12,"Sem seguro · 860420809",[10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405,10405],true]
+]}},
+{n:"PAN",aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> de 22 a 79 anos na contratação; até 69 anos: R$ 250 mil em até 120 meses, reduzindo com a idade até R$ 10 mil em 12 meses aos 79 anos<br><strong>Prazo:</strong> tabelas de 84, 96 e 120 meses<br><strong>Contratos:</strong> 4 por matrícula, 1 para cada verba de desconto do site<br><strong>Ticket mínimo:</strong> liberado mínimo de R$ 2.000,00<br><strong>Coeficientes:</strong> valores aproximados, coeficiente médio da operação<br><strong>Importante:</strong> tarifa de cadastro de R$ 60,00 · não permite seguro · crédito na conta salário · não atende REDA, comissionado, função gratificada, cedido, temporário, contrato especial, sub judice, aluno soldado (exceto PM com mais de 6 meses), Funprev aguardando aposentadoria (lotação 95) nem secretarias extintas (SEDIR, SJCDH, SEDES, BAHIATURSA, DERBA, EBDA, Instituto Mauá, SECOPA e SUCAB) · 1ª parcela no dia 15 do mês seguinte ao da folha",fv:["2026-12-02","2027-01-10","2027-02-10"],t:{e:[
+[120,"Normal",[2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3,2775.3],false],
+[120,"Flex 1",[2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2,2724.2],false],
+[120,"Flex 2",[2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3,2673.3],false],
+[120,"Flex 3",[2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8,2622.8],false],
+[120,"Flex 4",[2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7,2572.7],true],
+[120,"Flex 5",[2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9,2522.9],false],
+[120,"Flex 6",[2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5,2473.5],false],
+[120,"Flex 7",[2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4,2424.4],false],
+[120,"Flex 8",[2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8,2375.8],false],
+[120,"Flex 9",[2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5,2327.5],false],
+[120,"Flex 10",[2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7,2279.7],false],
+[96,"Normal",[2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5,2930.5],false],
+[96,"Flex 1",[2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3,2882.3],false],
+[96,"Flex 2",[2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3,2834.3],false],
+[96,"Flex 3",[2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7,2786.7],false],
+[96,"Flex 4",[2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4,2739.4],true],
+[96,"Flex 5",[2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5,2692.5],false],
+[96,"Flex 6",[2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646,2646],false],
+[96,"Flex 7",[2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8,2599.8],false],
+[96,"Flex 8",[2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9,2553.9],false],
+[96,"Flex 9",[2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5,2508.5],false],
+[96,"Flex 10",[2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4,2463.4],false],
+[84,"Normal",[3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6,3056.6],false],
+[84,"Flex 1",[3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010,3010],false],
+[84,"Flex 2",[2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7,2963.7],false],
+[84,"Flex 3",[2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7,2917.7],false],
+[84,"Flex 4",[2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1,2872.1],true],
+[84,"Flex 5",[2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8,2826.8],false],
+[84,"Flex 6",[2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8,2781.8],false],
+[84,"Flex 7",[2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2,2737.2],false],
+[84,"Flex 8",[2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9,2692.9],false],
+[84,"Flex 9",[2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649,2649],false],
+[84,"Flex 10",[2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4,2605.4],false]
+]}}];
+var BT=[
+{n:"Digio",tj:true,nop:true,aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> de 18 a 79 anos na contratação; até 69 anos: R$ 400 mil em até 144 meses, reduzindo com a idade até R$ 30 mil em 12 meses aos 79 anos<br><strong>Ticket mínimo:</strong> por tabela, indicado ao lado do nome (R$ 1.000, R$ 1.300 ou R$ 1.600)<br><strong>Importante:</strong> não atende pensionista, comissionado, celetista, estagiário, temporário nem servidor ativo com cargo em comissão, gratificação de atividade externa, FGTI, GCET, TJ FG ou CET no contracheque · aposentado é o grupo INATIVO no contracheque · averbação via API: não fazer pré-reserva",fv:["2026-12-07","2027-01-07","2027-02-07"],t:{e:[
+[60,"012526 · ticket mín. R$ 1.000",[3221,3218,3216,3214,3204,3201,3199,3196,3194,3187,3184,3182,3179,3177,3244,3242,3239,3237,3234,3227],true,1000],
+[72,"012526 · ticket mín. R$ 1.000",[2976,2974,2972,2970,2960,2958,2956,2954,2951,2945,2942,2940,2938,2936,2998,2996,2993,2991,2989,2982],true,1000],
+[84,"012526 · ticket mín. R$ 1.000",[2813,2811,2809,2807,2798,2796,2794,2792,2790,2783,2781,2779,2777,2775,2834,2832,2829,2827,2825,2819],true,1000],
+[96,"012526 · ticket mín. R$ 1.000",[2701,2699,2697,2694,2686,2684,2682,2680,2678,2672,2670,2668,2666,2664,2720,2718,2716,2714,2712,2706],true,1000],
+[96,"012527 · ticket mín. R$ 1.000",[2613,2611,2609,2607,2600,2598,2596,2594,2592,2586,2584,2583,2581,2579,2631,2629,2627,2625,2623,2617],true,1000],
+[96,"012529 · ticket mín. R$ 1.300",[2526,2525,2523,2521,2514,2512,2511,2509,2507,2502,2500,2498,2497,2495,2543,2541,2539,2538,2536,2531],true,1300],
+[96,"012530 · ticket mín. R$ 1.300",[2441,2439,2438,2436,2430,2428,2426,2425,2423,2418,2417,2415,2414,2412,2456,2455,2453,2451,2450,2445],true,1300],
+[96,"012532 · ticket mín. R$ 1.600",[2315,2314,2313,2311,2305,2304,2303,2301,2300,2296,2294,2293,2291,2290,2329,2327,2326,2325,2323,2319],true,1600],
+[120,"012526 · ticket mín. R$ 1.000",[2563,2561,2559,2557,2549,2547,2545,2543,2541,2535,2533,2531,2530,2528,2581,2579,2577,2575,2573,2567],true,1000],
+[120,"012528 · ticket mín. R$ 1.300",[2469,2468,2466,2464,2457,2455,2453,2452,2450,2444,2443,2441,2439,2437,2486,2485,2483,2481,2479,2474],true,1300],
+[120,"012529 · ticket mín. R$ 1.300",[2378,2376,2374,2373,2366,2364,2363,2361,2360,2355,2353,2351,2350,2348,2393,2392,2390,2388,2387,2382],true,1300],
+[120,"012531 · ticket mín. R$ 1.600",[2287,2286,2284,2283,2277,2275,2274,2272,2271,2266,2265,2263,2262,2260,2301,2300,2298,2297,2295,2291],true,1600],
+[120,"012532 · ticket mín. R$ 1.600",[2154,2153,2151,2150,2145,2143,2142,2141,2139,2135,2134,2133,2132,2130,2166,2165,2164,2162,2161,2157],true,1600],
+[120,"012533 · ticket mín. R$ 1.600",[2110,2109,2108,2106,2101,2100,2099,2098,2096,2093,2091,2090,2089,2088,2122,2121,2119,2118,2117,2113],true,1600],
+[144,"012529 · ticket mín. R$ 1.300",[2295,2294,2292,2291,2284,2283,2281,2279,2278,2273,2272,2270,2268,2267,2310,2309,2307,2306,2304,2299],true,1300],
+[144,"012532 · ticket mín. R$ 1.600",[2061,2060,2058,2057,2052,2051,2049,2048,2047,2043,2042,2041,2039,2038,2073,2071,2070,2069,2068,2064],true,1600],
+[144,"012533 · ticket mín. R$ 1.600",[2015,2014,2012,2011,2007,2005,2004,2003,2002,1998,1997,1996,1995,1993,2026,2025,2024,2023,2021,2018],true,1600],
+[144,"012534 · ticket mín. R$ 1.600",[1969,1968,1967,1966,1961,1960,1959,1958,1957,1954,1952,1951,1950,1949,1980,1979,1978,1977,1976,1972],true,1600]]}},
+{n:"Daycoval",aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> contrato termina em até 75 anos, 11 meses e 29 dias; valor máximo de R$ 250 mil (termina antes de 70 anos), R$ 150 mil (antes de 73) e R$ 75 mil (antes de 76)<br><strong>Prazo:</strong> máximo de 120 meses<br><strong>Ticket mínimo:</strong> contrato mínimo de R$ 500,00<br><strong>Importante:</strong> margem de 35% · crédito na conta salário (sem comprovação no contracheque, enviar extrato ou cartão) · não aceita comissionado, contratado, celetista, estagiário nem pensionista FUNPREV ou INSS · exige autorização prévia do banco para estatutário em cargo comissionado, admitido há menos de 3 meses e quem recebe abono de permanência · valores fora da política só com autorização da diretoria",caps:[250000,150000,75000],fv:["2026-12-07","2027-01-01","2027-02-01"],t:{e:[
+[48,"T1 · 711861",[3705,3702,3699,3696,3684,3681,3678,3675,3672,3663,3660,3657,3654,3651,3734,3731,3728,3724,3721,3712,3709]],
+[60,"T1 · 711861",[3323,3321,3318,3315,3304,3302,3299,3296,3294,3286,3283,3280,3278,3275,3349,3346,3344,3341,3338,3330,3327]],
+[60,"T2 · 711862",[3245,3243,3240,3237,3227,3225,3222,3220,3217,3210,3207,3205,3202,3200,3269,3267,3264,3261,3259,3251,3249]],
+[60,"T3 · 711863",[3168,3165,3163,3161,3151,3149,3146,3144,3142,3135,3132,3130,3127,3125,3190,3188,3185,3183,3181,3173,3171]],
+[72,"T1 · 711861",[3085,3083,3080,3078,3068,3065,3063,3060,3058,3050,3048,3045,3043,3040,3109,3107,3104,3102,3099,3092,3089]],
+[72,"T2 · 711862",[3003,3001,2999,2996,2987,2985,2982,2980,2978,2971,2968,2966,2964,2961,3026,3023,3021,3019,3016,3009,3007]],
+[72,"T3 · 711863",[2922,2920,2918,2916,2907,2905,2903,2901,2898,2892,2890,2888,2885,2883,2943,2941,2939,2937,2934,2928,2926]],
+[72,"T4 · 711864",[2842,2840,2838,2836,2828,2826,2824,2822,2820,2814,2812,2810,2808,2806,2862,2860,2858,2856,2854,2847,2845]],
+[84,"T1 · 711861",[2928,2926,2924,2921,2912,2909,2907,2905,2902,2895,2893,2890,2888,2886,2951,2948,2946,2944,2941,2934,2932]],
+[84,"T2 · 711862",[2843,2841,2838,2836,2827,2825,2823,2821,2819,2812,2810,2808,2805,2803,2864,2862,2859,2857,2855,2848,2846]],
+[84,"T3 · 711863",[2759,2757,2754,2752,2744,2742,2740,2738,2736,2730,2728,2726,2724,2722,2778,2776,2774,2772,2770,2764,2761]],
+[84,"T4 · 711864",[2675,2673,2672,2670,2662,2660,2658,2656,2654,2649,2647,2645,2643,2641,2693,2691,2690,2688,2686,2680,2678]],
+[84,"T5 · 711865",[2593,2591,2590,2588,2581,2579,2577,2576,2574,2569,2567,2565,2563,2562,2610,2608,2606,2605,2603,2598,2596]],
+[96,"T1 · 711861",[2821,2818,2816,2814,2805,2802,2800,2798,2796,2789,2787,2784,2782,2780,2842,2840,2838,2835,2833,2826,2824]],
+[96,"T2 · 711862",[2732,2730,2728,2726,2717,2715,2713,2711,2709,2703,2700,2698,2696,2694,2752,2750,2748,2746,2744,2737,2735]],
+[96,"T3 · 711863",[2645,2643,2641,2639,2631,2629,2627,2625,2623,2617,2615,2613,2611,2609,2663,2661,2659,2657,2655,2650,2648]],
+[96,"T4 · 711864",[2558,2557,2555,2553,2546,2544,2542,2540,2539,2533,2531,2529,2528,2526,2576,2574,2572,2570,2568,2563,2561]],
+[96,"T5 · 711865",[2473,2472,2470,2468,2462,2460,2458,2457,2455,2450,2448,2447,2445,2443,2489,2488,2486,2484,2483,2477,2476]],
+[120,"T1 · 711861",[2691,2689,2687,2685,2676,2674,2672,2669,2667,2661,2659,2656,2654,2652,2712,2710,2707,2705,2703,2696,2694]],
+[120,"T2 · 711862",[2597,2595,2593,2591,2583,2581,2579,2577,2575,2569,2567,2565,2563,2561,2616,2614,2612,2610,2608,2602,2600]],
+[120,"T3 · 711863",[2505,2503,2501,2499,2492,2490,2488,2486,2484,2479,2477,2475,2473,2471,2522,2520,2519,2517,2515,2509,2507]],
+[120,"T4 · 711864",[2413,2411,2410,2408,2401,2399,2398,2396,2394,2389,2388,2386,2384,2382,2429,2428,2426,2424,2422,2417,2416]],
+[120,"T5 · 711865",[2323,2321,2320,2318,2312,2310,2309,2307,2306,2301,2299,2298,2296,2295,2338,2336,2335,2333,2331,2327,2325]],
+[120,"T6 · 711866",[2278,2277,2275,2274,2268,2266,2265,2263,2262,2257,2256,2254,2253,2251,2292,2291,2289,2288,2286,2282,2280]],
+[120,"Especial · 711868",[2459,2457,2455,2453,2446,2444,2443,2441,2439,2434,2432,2430,2429,2427,2476,2474,2472,2470,2468,2463,2461]],
+[120,"MI · 711869",[2691,2689,2687,2685,2676,2674,2672,2669,2667,2661,2659,2656,2654,2652,2712,2710,2707,2705,2703,2696,2694]]]}},
+{n:"Santander",info:"Valores aproximados · coeficiente médio",aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> de 18 a 79 anos e 11 meses ao fim do contrato (pensionista a partir de 25 anos)<br><strong>Valor:</strong> máximo de R$ 260.000 por CPF<br><strong>Contratos:</strong> 5 por servidor<br><strong>Prazo:</strong> de 24 a 120 meses (tabela sem seguro)<br><strong>Ticket mínimo:</strong> contrato de R$ 1.000,00<br><strong>Coeficientes:</strong> valores aproximados, coeficiente médio da operação (vale para qualquer data de contrato; confirme no banco). Só a tabela sem seguro, de melhor rentabilidade, está cadastrada; para as demais tabelas, consulte o site do Santander<br><strong>Importante:</strong> aceita estatutário, inativo, aposentado e pensionista da mesma folha · não atende comissionado nem contratado (REDA) · não aceita autônomo, contratado por prazo determinado, estagiário, temporário nem nomeado · holerite obrigatório · não permite contratação por procurador",fv:["2026-12-02","2027-01-10","2027-02-10"],t:{e:[
+[120,"Sem seguro · 860420805",[3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1,3045.1],true],
+[96,"Sem seguro · 860420805",[3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8,3163.8],true],
+[84,"Sem seguro · 860420805",[3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5,3265.5],true],
+[72,"Sem seguro · 860420805",[3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3,3417.3],true],
+[60,"Sem seguro · 860420805",[3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3,3651.3],true],
+[48,"Sem seguro · 860420805",[4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5,4032.5],true],
+[36,"Sem seguro · 860420805",[4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1,4711.1],true],
+[24,"Sem seguro · 860420805",[6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2,6136.2],true]
+]}}];
+var BS=[
+{n:"Daycoval",nop:true,aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> valor máximo de R$ 250 mil (contrato termina antes de 70 anos) e R$ 75 mil (termina antes de 75 anos)<br><strong>Prazo:</strong> máximo de 120 meses<br><strong>Contratos:</strong> livre, enquanto houver margem<br><strong>Ticket mínimo:</strong> contrato mínimo de R$ 500,00<br><strong>Importante:</strong> margem de 35% · atende estatutário, CLT concursado, aposentado da Prefeitura, REDA e comissionado · não aceita CLT não concursado (admitido depois de 1988), temporário, estagiário nem aposentado ou pensionista do INSS · autorização prévia do banco para estatutário em cargo comissionado, quem recebe abono de permanência e não concursado antes de 1988 · crédito na conta salário do Bradesco, em agência física de Salvador, com cópia do cartão · valores fora da política só com autorização da diretoria",caps:[250000,75000,75000],th:[70,75,75],fv:["2026-12-07","2027-01-10","2027-02-10"],t:{e:[
+[48,"E1 · 341022",[null,3806,3803,3800,3787,3783,3780,3777,3774,3764,3761,3758,3754,3751,3840,3837,3833,3830,3827,3817,3814,3811,3807],false],
+[48,"E2 · 341025",[null,3729,3726,3723,3711,3708,3705,3702,3699,3690,3687,3684,3681,3678,3761,3758,3755,3752,3749,3740,3737,3734,3731],true],
+[48,"E3 · 341028",[null,3653,3650,3648,3636,3633,3630,3628,3625,3616,3613,3611,3608,3605,3683,3680,3678,3675,3672,3663,3660,3657,3655],false],
+[48,"E4 · 341031",[null,3578,3576,3573,3562,3559,3557,3554,3551,3543,3541,3538,3535,3533,3606,3604,3601,3598,3596,3587,3585,3582,3579],false],
+[60,"E1 · 341022",[null,3426,3423,3420,3408,3405,3403,3400,3397,3388,3385,3382,3380,3377,3456,3453,3450,3447,3445,3436,3433,3430,3427],false],
+[60,"E2 · 341025",[null,3345,3342,3340,3329,3326,3323,3321,3318,3310,3307,3304,3302,3299,3374,3371,3368,3365,3363,3354,3352,3349,3346],false],
+[60,"E3 · 341028",[null,3265,3263,3260,3250,3247,3245,3243,3240,3232,3230,3227,3225,3222,3292,3290,3287,3284,3282,3274,3272,3269,3267],true],
+[60,"E4 · 341031",[null,3187,3184,3182,3172,3170,3168,3165,3163,3156,3153,3151,3149,3146,3212,3209,3207,3204,3202,3195,3192,3190,3188],false],
+[60,"E5 · 341034",[null,3109,3107,3104,3096,3093,3091,3089,3087,3080,3078,3076,3073,3071,3132,3130,3128,3126,3123,3117,3114,3112,3110],false],
+[72,"E1 · 341022",[null,3190,3187,3185,3174,3171,3168,3166,3163,3155,3152,3150,3147,3144,3218,3216,3213,3210,3207,3199,3197,3194,3191],false],
+[72,"E2 · 341025",[null,3106,3103,3101,3090,3088,3085,3083,3080,3073,3070,3068,3065,3063,3132,3129,3127,3124,3122,3114,3112,3109,3107],false],
+[72,"E3 · 341028",[null,3022,3020,3018,3008,3006,3003,3001,2999,2992,2989,2987,2985,2982,3047,3045,3042,3040,3037,3030,3028,3026,3023],false],
+[72,"E4 · 341031",[null,2940,2938,2936,2927,2925,2922,2920,2918,2912,2909,2907,2905,2903,2963,2961,2959,2956,2954,2948,2945,2943,2941],true],
+[72,"E5 · 341034",[null,2859,2857,2855,2847,2844,2842,2840,2838,2832,2830,2828,2826,2824,2880,2878,2876,2874,2872,2866,2864,2862,2860],false],
+[72,"E6 · 341037",[null,2779,2777,2775,2767,2765,2764,2762,2760,2754,2752,2750,2749,2747,2798,2797,2795,2793,2791,2785,2783,2781,2779],false],
+[84,"E1 · 341022",[null,3035,3033,3030,3020,3017,3015,3012,3010,3002,3000,2997,2994,2992,3062,3060,3057,3054,3052,3044,3041,3039,3036],false],
+[84,"E2 · 341025",[null,2947,2945,2943,2933,2931,2928,2926,2924,2916,2914,2912,2909,2907,2973,2970,2968,2965,2963,2956,2953,2951,2948],false],
+[84,"E3 · 341028",[null,2861,2858,2856,2847,2845,2843,2841,2838,2832,2830,2827,2825,2823,2884,2882,2880,2877,2875,2868,2866,2864,2862],false],
+[84,"E4 · 341031",[null,2775,2773,2771,2763,2761,2759,2757,2754,2748,2746,2744,2742,2740,2797,2795,2793,2791,2788,2782,2780,2778,2776],false],
+[84,"E5 · 341034",[null,2691,2689,2687,2679,2677,2675,2673,2672,2666,2664,2662,2660,2658,2711,2709,2707,2705,2703,2697,2695,2693,2691],true],
+[84,"E6 · 341037",[null,2607,2606,2604,2597,2595,2593,2591,2590,2584,2583,2581,2579,2577,2626,2624,2622,2621,2619,2613,2612,2610,2608],false],
+[96,"E1 · 341022",[null,2930,2928,2925,2915,2913,2910,2908,2905,2898,2896,2893,2891,2888,2956,2953,2951,2948,2946,2939,2936,2934,2931],false],
+[96,"E2 · 341025",[null,2839,2837,2834,2825,2823,2821,2818,2816,2809,2807,2805,2802,2800,2863,2861,2859,2856,2854,2847,2845,2842,2840],false],
+[96,"E3 · 341028",[null,2749,2747,2745,2736,2734,2732,2730,2728,2722,2719,2717,2715,2713,2772,2770,2767,2765,2763,2757,2754,2752,2750],false],
+[96,"E4 · 341031",[null,2661,2659,2657,2649,2647,2645,2643,2641,2635,2633,2631,2629,2627,2681,2679,2677,2675,2673,2667,2665,2663,2661],false],
+[96,"E5 · 341034",[null,2573,2571,2569,2562,2560,2558,2557,2555,2549,2548,2546,2544,2542,2592,2590,2589,2587,2585,2579,2578,2576,2574],true],
+[96,"E6 · 341037",[null,2487,2485,2484,2477,2475,2473,2472,2470,2465,2463,2462,2460,2458,2505,2503,2501,2499,2498,2493,2491,2489,2488],false],
+[96,"E7 · 341040",[null,2402,2400,2399,2393,2391,2390,2388,2386,2382,2380,2379,2377,2376,2418,2417,2415,2413,2412,2407,2406,2404,2403],false],
+[96,"E8 · 341043",[null,2360,2358,2357,2351,2350,2348,2347,2345,2341,2339,2338,2336,2335,2375,2374,2372,2371,2370,2365,2364,2362,2361],false],
+[120,"E1 · 341022",[null,2805,2802,2800,2791,2788,2786,2784,2781,2774,2772,2769,2767,2765,2830,2827,2825,2822,2820,2813,2811,2808,2806],false],
+[120,"E2 · 341025",[null,2709,2706,2704,2695,2693,2691,2689,2687,2680,2678,2676,2674,2672,2732,2729,2727,2725,2723,2716,2714,2712,2710],false],
+[120,"E3 · 341028",[null,2614,2612,2610,2601,2599,2597,2595,2593,2587,2585,2583,2581,2579,2635,2633,2631,2629,2627,2621,2618,2616,2614],false],
+[120,"E4 · 341031",[null,2520,2518,2516,2508,2507,2505,2503,2501,2495,2494,2492,2490,2488,2539,2537,2536,2534,2532,2526,2524,2522,2520],false],
+[120,"E5 · 341034",[null,2427,2425,2423,2417,2415,2413,2411,2410,2405,2403,2401,2399,2398,2445,2443,2442,2440,2438,2433,2431,2429,2428],true],
+[120,"E6 · 341037",[null,2335,2334,2332,2326,2324,2323,2321,2320,2315,2313,2312,2310,2309,2352,2350,2349,2347,2346,2341,2339,2338,2336],false],
+[120,"E7 · 341040",[null,2245,2244,2242,2237,2235,2234,2232,2231,2227,2225,2224,2222,2221,2260,2259,2258,2256,2255,2250,2249,2247,2246],false],
+[120,"E8 · 341043",[null,2201,2199,2198,2192,2191,2190,2188,2187,2183,2181,2180,2179,2177,2215,2214,2212,2211,2210,2206,2204,2203,2201],false],
+[120,"E9 Esp. · 341046",[null,2165,2164,2163,2157,2156,2155,2153,2152,2148,2147,2145,2144,2143,2179,2178,2177,2175,2174,2170,2169,2167,2166],false],
+[120,"Especial · 341057",[null,2520,2518,2516,2508,2507,2505,2503,2501,2495,2494,2492,2490,2488,2539,2537,2536,2534,2532,2526,2524,2522,2520],false]],
+r:[
+[6,"Contratado · 341059",[null,25598,25511,25424,25079,24994,24909,24824,24739,24487,24404,24321,24238,24156,26499,26409,26319,26229,26140,25874,25786,25698,25610]],
+[10,"Contratado · 341059",[null,15748,15708,15669,15514,15475,15437,15398,15360,15245,15207,15169,15132,15094,16159,16119,16079,16039,15999,15879,15840,15800,15761]],
+[12,"Contratado · 341059",[null,14011,13976,13941,13803,13769,13735,13700,13666,13565,13531,13497,13464,13430,14377,14341,14305,14270,14234,14129,14093,14058,14023]],
+[15,"Contratado · 341059",[null,11475,11450,11425,11327,11302,11278,11253,11229,11156,11132,11108,11084,11060,11735,11710,11685,11659,11634,11559,11534,11509,11484]],
+[16,"Contratado · 341059",[null,11055,11031,11007,10912,10888,10865,10841,10818,10748,10725,10701,10678,10655,11305,11281,11256,11232,11208,11135,11111,11087,11063]],
+[18,"Contratado · 341059",[null,10364,10342,10320,10231,10209,10187,10165,10143,10077,10056,10034,10012,9991,10599,10576,10553,10531,10508,10440,10417,10395,10372]]],
+c:[
+[6,"Comissionado · 341060",[null,25877,25787,25697,25339,25251,25162,25074,24987,24726,24639,24553,24467,24382,26813,26719,26626,26532,26440,26164,26072,25981,25890]],
+[10,"Comissionado · 341060",[null,16000,15958,15917,15753,15712,15672,15631,15591,15471,15431,15391,15351,15311,16433,16391,16349,16306,16264,16138,16097,16055,16014]],
+[12,"Comissionado · 341060",[null,14264,14228,14191,14045,14009,13973,13937,13901,13793,13758,13722,13687,13652,14651,14613,14575,14538,14500,14388,14351,14314,14277]],
+[15,"Comissionado · 341060",[null,11724,11697,11671,11565,11539,11513,11487,11461,11384,11358,11332,11307,11281,12001,11974,11947,11920,11893,11813,11786,11760,11733]],
+[16,"Comissionado · 341060",[null,11305,11279,11254,11153,11128,11102,11077,11052,10978,10953,10928,10904,10879,11572,11546,11520,11494,11468,11391,11365,11339,11314]],
+[18,"Comissionado · 341060",[null,9785,9766,9747,9671,9653,9634,9615,9597,9541,9522,9504,9486,9467,9983,9964,9945,9925,9906,9849,9830,9811,9792]]]}},
+{n:"PAN",ssa:true,aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> de 22 a 79 anos; até 69 anos: R$ 250 mil em até 120 meses, reduzindo com a idade até R$ 10 mil em 12 meses aos 79 anos<br><strong>Prazo:</strong> máximo de 120 meses (tabelas de 96 e 120)<br><strong>Contratos:</strong> limitado a 35% da margem<br><strong>Coeficientes:</strong> valores aproximados, coeficiente médio da operação<br><strong>Importante:</strong> margem de 35% · tarifa de cadastro proibida pelo órgão · permite seguro · crédito na conta salário (Bradesco) · não atende comissionado, cargo em comissão ou função de confiança, temporário (REDA), conselho tutelar, CLT admitido a partir de 05/10/1983 ou não concursado, nem auditores e analistas fazendários · operações até o dia 04 entram na folha do mês · 1ª parcela no dia 20 do mês seguinte",fv:["2026-12-02","2027-01-10","2027-02-10"],t:{e:[
+[120,"Normal",[2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7,2785.7],true],
+[120,"Flex 1",[2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1,2734.1],false],
+[120,"Flex 2",[2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9,2682.9],false],
+[120,"Flex 3",[2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632,2632],false],
+[120,"Flex 4",[2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4,2581.4],false],
+[96,"Normal",[2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5,2941.5],true],
+[96,"Flex 1",[2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8,2892.8],false],
+[96,"Flex 2",[2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5,2844.5],false],
+[96,"Flex 3",[2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4,2796.4],false]]}},
+{n:"Safra",info:"Valores aproximados · coeficiente médio",aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> de 21 anos (aposentado a partir de 40, pensionista a partir de 50) até 75 anos, 11 meses e 29 dias ao fim do contrato; valor máximo de R$ 200 mil (até 67 anos) a R$ 20 mil (74 a 75 anos)<br><strong>Prazo:</strong> máximo de 120 meses (tabelas de 84, 96 e 120)<br><strong>Contratos:</strong> até 13 por CPF<br><strong>Ticket mínimo:</strong> contrato mínimo de R$ 800,00<br><strong>Coeficientes:</strong> valores aproximados, coeficiente médio da operação (vale para qualquer data de contrato; confirme no banco)<br><strong>Importante:</strong> margem de 35% · precisa de autorização/senha de averbação · crédito em qualquer conta de titularidade do servidor · não atende analfabeto, admitido/contratado, celetista contratado, comissionado, estagiário, REDA, temporário, afastado (P1), aposentado por invalidez, agente comunitário de saúde nem agente de combate a endemias",fv:["2026-12-02","2027-01-10","2027-02-10"],t:{e:[
+[120,"Taxa 1,85%",[2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1,2193.1],true],
+[120,"Taxa 1,79%",[2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5,2140.5],false],
+[120,"Taxa 1,75%",[2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9,2089.9],false],
+[120,"Taxa 1,69%",[2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054,2054],false],
+[120,"Taxa 1,65%",[2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8,2019.8],false],
+[96,"Taxa 1,85%",[2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7,2351.7],true],
+[96,"Taxa 1,79%",[2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2,2302.2],false],
+[96,"Taxa 1,75%",[2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4,2269.4],false],
+[84,"Taxa 1,85%",[2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1,2476.1],true],
+[84,"Taxa 1,79%",[2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3,2428.3],false]]}},
+{n:"Digio",nop:true,aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> de 18 a 79 anos na contratação; até 69 anos: R$ 250 mil em até 120 meses · de 70 a 75 anos: R$ 100 mil · de 76 a 79 anos: R$ 10 mil, com o prazo diminuindo com a idade até 12 meses aos 79 anos<br><strong>Prazo:</strong> tabelas de 48 a 120 meses (não há coeficiente de 108 meses)<br><strong>Contratos:</strong> o órgão não limita a quantidade de empréstimos<br><strong>Ticket mínimo:</strong> R$ 1.000,00 em todas as tabelas<br><strong>Coeficientes:</strong> tabelas por data de contrato, a partir de 25/11/2026<br><strong>Importante:</strong> margem de 35% (usar 100%) · atende estatutário ativo (trabalhando ou afastado), afastado por licença doença e aposentado que recebem pela Prefeitura · não atende pensionista, REDA, comissionado (verba C COMIS/FUNC CONF ou cargo em comissão, exceto aposentados), regime especial, temporário, celetista, estagiário nem cedido · acima de 60 anos em Poços de Caldas (MG), AP, PB, RR e TO: processo Fígital (CCB física) · averbação via Consiglog",fv:["2026-12-01","2027-01-10","2027-02-10"],t:{e:[
+[120,"Taxa 1,70% · 009919",[null,null,null,null,null,null,2060,2058,2057,2054,2089,2088,2087,2085,2082,2080,2079,2078,2077,2073,2072,2071,2070,2069],false,1000],
+[120,"Taxa 1,80% · 009918",[null,null,null,null,null,null,2146,2145,2143,2139,2178,2177,2176,2174,2170,2169,2168,2166,2165,2161,2160,2158,2157,2156],true,1000],
+[120,"Taxa 1,90% · 009917",[null,null,null,null,null,null,2234,2232,2231,2227,2269,2268,2266,2265,2260,2259,2258,2256,2255,2250,2249,2247,2246,2244],false,1000],
+[120,"Taxa 2,00% · 009916",[null,null,null,null,null,null,2323,2321,2320,2315,2362,2360,2358,2357,2352,2350,2349,2347,2346,2341,2339,2338,2336,2335],false,1000],
+[96,"Taxa 1,70% · 009919",[null,null,null,null,null,null,2226,2224,2223,2219,2257,2256,2255,2253,2250,2248,2247,2246,2244,2240,2239,2238,2237,2235],false,1000],
+[96,"Taxa 1,80% · 009918",[null,null,null,null,null,null,2307,2305,2304,2300,2342,2340,2339,2337,2333,2332,2330,2329,2327,2323,2322,2320,2319,2317],true,1000],
+[96,"Taxa 1,90% · 009917",[null,null,null,null,null,null,2389,2388,2386,2382,2427,2426,2424,2423,2418,2417,2415,2413,2412,2407,2406,2404,2403,2401],false,1000],
+[96,"Taxa 2,00% · 009916",[null,null,null,null,null,null,2473,2472,2470,2465,2515,2513,2511,2510,2505,2503,2501,2499,2498,2493,2491,2489,2488,2486],false,1000],
+[84,"Taxa 2,00% · 009916",[null,null,null,null,null,null,2593,2591,2590,2584,2637,2635,2633,2631,2626,2624,2622,2621,2619,2613,2612,2610,2608,2606],false,1000],
+[72,"Taxa 2,00% · 009916",[null,null,null,null,null,null,2764,2762,2760,2754,2810,2808,2806,2804,2798,2797,2795,2793,2791,2785,2783,2781,2779,2778],false,1000],
+[60,"Taxa 2,00% · 009916",[null,null,null,null,null,null,3016,3014,3011,3005,3066,3064,3062,3060,3054,3052,3050,3048,3045,3039,3037,3035,3033,3031],false,1000],
+[48,"Taxa 2,10% · 009915",[null,null,null,null,null,null,3484,3481,3479,3471,3546,3543,3541,3538,3530,3528,3525,3523,3520,3513,3510,3508,3505,3503],false,1000]]}}];
+var BP=[
+{n:"BTW",info:"Não consulta SRCC e NMP",sp:true,aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> a partir de 21 anos, contrato terminando em até 79 anos, 11 meses e 29 dias<br><strong>Prazo:</strong> tabelas de 60 a 120 meses<br><strong>Contratos:</strong> até 10 linhas por matrícula (9 de empréstimo e 1 de cartão)<br><strong>Ticket mínimo:</strong> R$ 1.000,00<br><strong>Coeficientes:</strong> tabelas por data de contrato, de 19/11 a 18/12/2026<br><strong>Importante:</strong> atende apenas CONTRATO NOVO · a autorização de consignação deve ser feita para o banco LECCA, pelo próprio cliente no SOUGOV.BR ou no SIAPENET (validade de 30 dias) · margem legal de 35% e comprometimento total de 70% · crédito na conta salário · não atende celetista, temporário, emprego público, estagiário, nomeado em cargo comissionado, cedido ou requisitado, interino, aprendiz nem militar temporário · órgãos não permitidos: DPU (37000), CBTU (29214) e EMBRAPA (22202) · a margem é recalculada pelo banco e pode divergir do portal",fv:["2026-12-11","2027-01-02","2027-02-02"],t:{e:[
+[60,"Normal · 001534 (c/ seguro: ouro 001532, prata 001533)",[null,null,null,2860,2860,2860,2850,2850,2850,2840,2840,2840,2840,2840,2830,2830,2830,2830,2880,2870,2870,2870,2870,2870],true],
+[72,"Normal · 001531 (c/ seguro: ouro 001529, prata 001530)",[null,null,null,2610,2600,2600,2600,2590,2590,2590,2590,2580,2580,2580,2580,2580,2570,2570,2620,2610,2610,2610,2610,2610],true],
+[84,"Normal · 001528 (c/ seguro: ouro 001526, prata 001527)",[null,null,null,2430,2420,2420,2420,2420,2420,2410,2410,2410,2410,2410,2400,2400,2400,2400,2440,2440,2440,2430,2430,2430],true],
+[96,"Flex 1 · 001518 (c/ seguro: ouro 001516, prata 001517)",[null,null,null,2260,2260,2260,2260,2250,2250,2250,2250,2250,2240,2240,2240,2240,2240,2240,2270,2270,2270,2270,2270,2270],false],
+[96,"Flex 2 · 001521 (c/ seguro: ouro 001519, prata 001520)",[null,null,null,2230,2230,2220,2220,2220,2220,2220,2220,2210,2210,2210,2210,2210,2210,2200,2240,2240,2240,2240,2230,2230],false],
+[96,"Flex 3 · 001524 (c/ seguro: ouro 001522, prata 001523)",[null,null,null,2200,2190,2190,2190,2190,2190,2190,2180,2180,2180,2180,2180,2180,2170,2170,2210,2210,2200,2200,2200,2200],false],
+[96,"Flex 4 · c/ seguro prata 001525",[null,null,null,2140,2130,2130,2130,2130,2130,2120,2120,2120,2120,2120,2110,2110,2110,2110,2150,2140,2140,2140,2140,2140],false],
+[96,"Normal · 001515 (c/ seguro: ouro 001513, prata 001514)",[null,null,null,2300,2300,2300,2300,2290,2290,2290,2290,2290,2280,2280,2280,2280,2280,2270,2320,2310,2310,2310,2310,2310],true],
+[120,"Flex 1 · 001491 (c/ seguro: ouro 001489, prata 001490)",[null,null,null,2100,2100,2090,2090,2090,2090,2090,2090,2080,2080,2080,2080,2080,2080,2070,2110,2110,2110,2100,2100,2100],false],
+[120,"Flex 2 · 001494 (c/ seguro: ouro 001492, prata 001493)",[null,null,null,2070,2060,2060,2060,2060,2060,2050,2050,2050,2050,2050,2040,2040,2040,2040,2080,2070,2070,2070,2070,2070],false],
+[120,"Flex 3 · 001497 (c/ seguro: ouro 001495, prata 001496)",[null,null,null,2030,2030,2030,2020,2020,2020,2020,2020,2020,2020,2010,2010,2010,2010,2010,2040,2040,2040,2040,2030,2030],false],
+[120,"Flex 4 · c/ seguro prata 001498",[null,null,null,1960,1960,1960,1960,1960,1960,1950,1950,1950,1950,1950,1950,1940,1940,1940,1970,1970,1970,1970,1970,1970],false],
+[120,"Flex 5 · c/ seguro prata 001499",[null,null,null,1920,1920,1920,1920,1920,1910,1910,1910,1910,1910,1910,1900,1900,1900,1900,1930,1930,1930,1930,1920,1920],false],
+[120,"Normal · 001488 (c/ seguro: ouro 001486, prata 001487)",[null,null,null,2140,2140,2140,2140,2130,2130,2130,2130,2130,2130,2120,2120,2120,2120,2120,2150,2150,2150,2150,2150,2150],true]]}},
+{n:"Daycoval",sia:true,aviso:"<strong>Informações do convênio:</strong><br><strong>Idade:</strong> a partir de 18 anos, contrato terminando em até 77 anos, 11 meses e 29 dias; valor máximo de R$ 500 mil (até 69 anos), R$ 450 mil (70 a 72), R$ 400 mil (73 a 75) e R$ 350 mil (76 a 77)<br><strong>Prazo:</strong> máximo de 120 meses (tabelas de 72 a 120)<br><strong>Contratos:</strong> até 10 linhas por matrícula (9 de empréstimo e 1 de cartão)<br><strong>Ticket mínimo:</strong> contrato de R$ 500,00 e parcela mínima de R$ 20,00<br><strong>Coeficientes:</strong> tabelas DIG1 a DIG4 por data de contrato, a partir de 26/11/2026<br><strong>Importante:</strong> atende ativo permanente, aposentado, pensionista (vitalício ou temporário sem data de término; mulher a partir de 26 anos e homem a partir de 55) e cedido · não atende comissionado, contratado, temporário, requisitado, sem vínculo, estagiário nem a maioria dos celetistas · usa 100% da margem livre · crédito na conta salário do contracheque (se for a conta de &quot;outras operações&quot;, apresentar extrato dos últimos 30 dias) · formalização digital",fv:["2026-12-11","2027-01-15","2027-02-15"],t:{e:[
+[120,"Tabela DIG4",[null,null,null,null,null,null,null,2064,2063,2060,2058,2057,2056,2055,2051,2050,2049,2048,2083,2079,2078,2077,2076,2075],false],
+[120,"Tabela DIG3",[null,null,null,null,null,null,null,2082,2080,2077,2076,2074,2073,2072,2068,2067,2066,2065,2101,2097,2096,2094,2093,2092],false],
+[120,"Tabela DIG2",[null,null,null,null,null,null,null,2108,2106,2103,2101,2100,2099,2098,2094,2093,2091,2090,2127,2123,2122,2121,2120,2118],false],
+[120,"Tabela DIG1",[null,null,null,null,null,null,null,2128,2126,2123,2121,2120,2119,2117,2114,2112,2111,2110,2148,2144,2142,2141,2140,2139],true],
+[96,"Tabela DIG3",[null,null,null,null,null,null,null,2247,2246,2242,2240,2239,2238,2237,2233,2231,2230,2229,2267,2264,2262,2261,2260,2258],false],
+[96,"Tabela DIG2",[null,null,null,null,null,null,null,2272,2270,2266,2265,2263,2262,2261,2257,2255,2254,2253,2293,2288,2287,2286,2284,2283],false],
+[96,"Tabela DIG1",[null,null,null,null,null,null,null,2290,2289,2285,2283,2282,2281,2279,2275,2274,2272,2271,2312,2308,2306,2305,2303,2302],true],
+[84,"Tabela DIG2",[null,null,null,null,null,null,null,2399,2397,2393,2392,2390,2389,2387,2383,2382,2380,2379,2421,2417,2415,2414,2412,2411],false],
+[84,"Tabela DIG1",[null,null,null,null,null,null,null,2417,2416,2411,2410,2408,2407,2405,2401,2400,2398,2397,2440,2435,2434,2432,2431,2429],true],
+[72,"Tabela DIG1",[null,null,null,null,null,null,null,2595,2593,2588,2587,2585,2584,2582,2578,2576,2574,2573,2619,2614,2613,2611,2610,2608],true]]}}];
+var B=BG;
+var $=function(i){return document.getElementById(i)};
+var brl=function(n){return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})};
+var num=function(s){var n=parseFloat(String(s).replace(/\./g,"").replace(",","."));return isNaN(n)?0:n};
+function pad(n){return (n<10?"0":"")+n}
+function addM(iso,n){var p=iso.split("-").map(Number),t=p[1]-1+n,y=p[0]+Math.floor(t/12),m=((t%12)+12)%12;return y+"-"+pad(m+1)+"-"+pad(p[2])}
+function addY(iso,n){return addM(iso,12*n)}
+function fmtD(iso){var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function today(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function ageY(b,op){var y=+op.slice(0,4)-+b.slice(0,4);if(op<addY(b,y))y--;return y}
+function teto(b,op,last,k,th){
+  k=k||[300000,200000,100000];th=th||[70,73,76];var c=[];
+  if(op>=addY(b,21)){
+    if(last<addY(b,th[0]))c.push([k[0],"Função/Digital"]);
+    else if(last<addY(b,th[1]))c.push([k[1],"Função/Digital"]);
+    else if(last<addY(b,th[2]))c.push([k[2],"Função/Digital"]);
+  }
+  if(!c.length)return null;
+  c.sort(function(a,b){return b[0]-a[0]});return c[0];
+}
+function dg(a){
+  if(a<18||a>79)return null;
+  if(a<70)return[250000,120];
+  var m={70:120,71:108,72:96,73:84,74:72,75:60,76:48,77:36,78:24,79:12};
+  return[a<76?100000:10000,m[a]];
+}
+function pn(a){
+  if(a<22||a>79)return null;
+  if(a<70)return[250000,120];if(a<73)return[250000,96];
+  var m={73:[100000,84],74:[70000,72],75:[70000,60],76:[50000,48],77:[30000,36],78:[20000,24],79:[10000,12]};return m[a];
+}
+function pns(a){
+  if(a<22||a>79)return null;
+  if(a<70)return[250000,120];if(a<74)return[70000,84];
+  var m={74:[70000,72],75:[50000,60],76:[40000,48],77:[30000,36],78:[20000,24],79:[10000,12]};return m[a];
+}
+function sf(a){
+  if(a<=67)return 200000;if(a<=69)return 150000;
+  var m={70:120000,71:100000,72:70000,73:50000};return m[a]||20000;
+}
+function bt(a,t){
+  if(a<21)return null;
+  if(t==="r")return a<=74?[15000,18]:null;
+  if(a<70)return[150000,120];if(a<72)return[150000,96];
+  var m={72:[70000,84],73:[60000,72],74:[50000,60],75:[40000,48],76:[30000,36]};return m[a]||null;
+}
+var pzKey="";
+function fillPz(tipo,bco){
+  var s={};B.forEach(function(bk){if(bco!=="0"&&bk.n!==bco)return;(bk.t[tipo]||[]).forEach(function(r){s[r[0]]=1})});
+  var ks=Object.keys(s).map(Number).sort(function(a,b){return a-b}),key=bco+tipo+ks.join(",");
+  if(key===pzKey)return;pzKey=key;
+  var el=$("pz"),cur=el.value;
+  el.innerHTML='<option value="0">Todos os prazos</option>'+ks.map(function(n){return '<option value="'+n+'">'+n+' meses</option>'}).join("");
+  el.value=ks.indexOf(+cur)>=0?cur:"0";
+}
+var LAST=null,bcoKey="";
+function fillBco(){
+  var ks=B.map(function(b){return b.n}),key=ks.join(",");
+  if(key===bcoKey)return;bcoKey=key;
+  var el=$("bco"),cur=el.value;
+  el.innerHTML='<option value="0">Todos os bancos</option>'+ks.map(function(n){return '<option value="'+n+'">'+n+'</option>'}).join("");
+  el.value=ks.indexOf(cur)>=0?cur:"0";
+}
+function dgt(a){
+  if(a<18||a>79)return null;
+  if(a<70)return[400000,144];
+  var m={70:120,71:108,72:96,73:84,74:72,75:60,76:48,77:36,78:24,79:12};
+  return[a<76?150000:({76:100000,77:70000,78:50000,79:30000})[a],m[a]];
+}
+function calc(){
+  var cv0=$("conv").value;B=cv0==="tjba"?BT:cv0==="ssa"?BS:cv0==="siape"?BP:BG;
+  var av=[],parcela=num($("margem").value),pmin=num($("pmin").value),cmin=num($("cmin").value),tc=num($("tc").value),dmin=num($("dmin").value);
+  var nasc=$("nasc").value,op=$("data").value||today(),tipo0=$("tipo").value,tipo=(tipo0==="a"||tipo0==="p")?"e":tipo0,fim=$("fim").value;
+  fillBco();var bco=$("bco").value;fillPz(tipo,bco);
+  $("fimw").hidden=tipo!=="r";$("catw").hidden=tipo!=="r";var cat=tipo==="r"?+$("cat").value:0;
+  var idx=-1;for(var i=0;i<D.length;i++){if(D[i]>=op){idx=i;break}}
+  var tabOk=idx>=0;
+  if(!tabOk)av.push(["e","Tabela vencida: a última data base é "+fmtD(D[D.length-1])+". Atualize os fatores."]);
+  else if(op<D[0])av.push(["w","Data anterior ao início da tabela. Usando a data base 16/11/2026."]);
+  else if(D[idx]!==op)av.push(["i","Sem data base em "+fmtD(op)+". Usando o fator de "+fmtD(D[idx])+"."]);
+  if(parcela&&parcela<=pmin)av.push(["e","A margem precisa ser maior que "+brl(pmin)+"."]);
+  if(!nasc)av.push(["w","Informe a data de nascimento para aplicar a política de idade."]);
+  if(tipo==="r"&&!fim)av.push(["w","Informe o fim do contrato de trabalho do servidor REDA."]);
+  if(tipo==="c")av.push(["i","Comissionado: prazo máximo de 24 meses, só no Daycoval."]);
+  if(tipo==="r"&&!cat)av.push(["i","BTW REDA: informe a categoria para validar o limite de parcela."]);
+  var ok=parcela>pmin&&tabOk;
+  var na={};
+  var opts=[];
+  B.forEach(function(bk,bi){
+    if(bco!=="0"&&bk.n!==bco)return;
+    if(bk.nop&&tipo0==="p"){na[bk.n]="Não atende pensionista";return}
+    var list=bk.t[tipo];
+    if(!list){na[bk.n]="Não atende "+(tipo==="r"?"contratado (REDA)":"comissionado");return}
+    if(!list.length){na[bk.n]="Tabela de coeficientes ainda não cadastrada";return}
+    if(tabOk&&list[0][2][idx]==null){na[bk.n]="Sem fator do banco para "+fmtD(D[idx])+" (a tabela vai de "+fmtD(D[list[0][2].findIndex(function(x){return x!=null})])+" a "+fmtD(D[(function(a){for(var k=a.length-1;k>=0;k--)if(a[k]!=null)return k;return a.length-1})(list[0][2])])+")";return}
+    var multi=list.some(function(r){return r[3]===false}),fst=(tabOk?D[idx]:op)<bk.fv[0]?bk.fv[1]:bk.fv[2];
+    list.forEach(function(r){
+      var n=r[0],o={b:bk.n,bi:bi,n:n,tab:r[1],f:tabOk?r[2][idx]/100000:0,v:null,st:"",ok:false,rent:r[3]!==false,sh:multi};
+      if(!ok){o.st="Informe a margem"}
+      else{
+        var last=addM(fst,n-1),why="",cap=null,lab="",v=parcela/o.f-tc;
+        if(bk.n==="Daycoval"){
+          if(nasc&&bk.sia){var t=null;if(op<addY(nasc,18))why="Idade mínima de 18 anos";else if(last<addY(nasc,70))t=[500000,"Digital"];else if(last<addY(nasc,73))t=[450000,"Digital"];else if(last<addY(nasc,76))t=[400000,"Digital"];else if(last<addY(nasc,78))t=[350000,"Digital"];
+            if(!why){if(!t)why="Fora da política de idade (termina em "+fmtD(last)+")";else{cap=t[0];lab=t[1]}}}
+          else if(nasc){var t=teto(nasc,op,last,bk.caps,bk.th);if(!t)why="Fora da política de idade (termina em "+fmtD(last)+")";else{cap=t[0];lab=t[1]}}
+          if(!why&&tipo==="r"&&fim&&last>addM(fim,-3))why="Passa de 3 meses antes do fim do contrato";
+          if(!why&&tipo!=="e"&&nasc&&last>=addY(nasc,65))why="Termina após 64 anos (termina em "+fmtD(last)+")";
+        }else if(bk.n==="PAN"){
+          if(nasc){var a=ageY(nasc,op),d=bk.ssa?pns(a):pn(a);
+            if(!d)why=a<22?"Idade mínima de 22 anos":"Fora da política de idade ("+a+" anos)";
+            else if(n>d[1])why="Prazo máximo por idade: "+d[1]+" meses";
+            else{cap=d[0];lab=a+" anos"}}
+          if(!why&&!bk.ssa&&v<2000)why="Abaixo do liberado mínimo do PAN (R$ 2.000)";
+        }else if(bk.n==="Santander"){
+          if(nasc){var a=ageY(nasc,op),mn=tipo0==="p"?25:18;
+            if(a<mn)why="Idade mínima de "+mn+" anos";
+            else if(last>=addY(nasc,80))why="Termina após 79 anos e 11 meses (termina em "+fmtD(last)+")";
+            else{cap=260000;lab=a+" anos"}}
+        }else if(bk.n==="Safra"){
+          if(nasc){var a=ageY(nasc,op),mn=tipo0==="a"?40:tipo0==="p"?50:21;
+            if(a<mn)why="Idade mínima de "+mn+" anos";
+            else if(last>=addY(nasc,76))why="Termina após 75 anos (termina em "+fmtD(last)+")";
+            else{cap=sf(a);lab=a+" anos"}}
+        }else if(bk.n==="BTW"){
+          if(nasc){var a=ageY(nasc,op),d=bt(a,tipo);
+            if(tipo0==="p"&&a<26&&!bk.sp)why="Pensionista com menos de 26 anos não é atendido";
+            else if(a<21)why="Idade mínima de 21 anos";
+            else if(last>=addY(nasc,80))why="Termina após 79 anos (termina em "+fmtD(last)+")";
+            else if(!d)why="Fora da política de idade ("+a+" anos)";
+            else if(n>d[1])why="Prazo máximo por idade: "+d[1]+" meses";
+            else{cap=d[0];lab=a+" anos"}}
+          if(!why&&tipo==="r"&&fim&&last>addM(fim,-3))why="Passa de 3 meses antes do fim do contrato";
+          if(!why&&tipo==="r"&&cat&&parcela>cat)why="Margem acima do limite da categoria ("+brl(cat)+")";
+          if(!why&&tipo==="e"&&v<1000)why="Abaixo do contrato mínimo do BTW (R$ 1.000)";
+        }else if(nasc){
+          var a=ageY(nasc,op),d=bk.tj?dgt(a):dg(a);
+          if(tipo0==="p"&&a<26)why="Pensionista com menos de 26 anos não é atendido";
+          else if(!d)why="Fora da política de idade ("+a+" anos)";
+          else if(n>d[1])why="Prazo máximo por idade: "+d[1]+" meses";
+          else{cap=d[0];lab=a+" anos"}
+        }
+        if(!why&&v<cmin)why="Abaixo do contrato mínimo";
+        if(!why&&bk.n==="Santander"&&v<1000)why="Abaixo do contrato mínimo do Santander (R$ 1.000)";
+        if(!why&&bk.n==="Safra"&&v<800)why="Abaixo do contrato mínimo do Safra (R$ 800)";
+        if(!why&&bk.n==="Digio"&&v<(r[4]!==undefined?r[4]:dmin))return;
+        if(why)o.st=why;
+        else{o.ok=true;
+          if(cap&&v>cap){v=cap;o.st="Limitado ao teto de "+brl(cap)}
+          else o.st="Elegível"+(lab?" · "+lab:"");
+          o.v=v;}
+      }
+      opts.push(o);
+    });
+  });
+  if($("so").checked)opts=opts.filter(function(o){return o.rent});
+  var pz=+$("pz").value;if(pz)opts=opts.filter(function(o){return o.n===pz});
+  var prio=$("prio").value.split(",").map(function(s){var p=s.trim().toLowerCase().split(/\s+/);return{b:p[0],n:+p[1]}});
+  function pri(o){for(var i=0;i<prio.length;i++)if(prio[i].b===o.b.toLowerCase()&&prio[i].n===o.n)return i;return 999}
+  var el=opts.filter(function(o){return o.ok}).sort(function(a,b){return pri(a)-pri(b)||(+b.rent)-(+a.rent)||b.v-a.v});
+  var ne=opts.filter(function(o){return !o.ok}).sort(function(a,b){return a.bi-b.bi||b.n-a.n||(+b.rent)-(+a.rent)});
+  var body="",first=el[0];
+  var mx=el.reduce(function(m,o){return !m||o.v>m.v?o:m},null);
+  $("hl").innerHTML=el.length?'<div class="hls"><div class="hc p"><small>1ª opção · ordem de prioridade</small><strong>'+brl(first.v)+'</strong><span>'+first.b+' · '+first.n+' meses · '+first.tab+'</span></div><div class="hc"><small>Maior valor liberado</small><strong>'+brl(mx.v)+'</strong><span>'+mx.b+' · '+mx.n+' meses · '+mx.tab+'</span></div></div>':'';
+  $("pinfo").textContent=($("nome").value?"Cliente: "+$("nome").value+" · ":"")+"Margem: "+brl(parcela)+" · "+cvShort()+" · Data: "+fmtD(op);
+  function card(o){var cl=["oc"];if(o===first)cl.push("best");if(o.sh&&o.rent&&o.ok)cl.push("rt");if(!o.ok)cl.push("off");
+    return '<div class="'+cl.join(" ")+'"><div class="oh"><b>'+o.n+' meses</b><span>'+o.tab+'</span></div><div class="ov">'+(o.v===null?"–":brl(o.v))+'</div><div class="om">'+(o.f?"Fator "+o.f.toFixed(5).replace(".",","):"")+'</div><div class="os">'+o.st+'</div>'+(o===first?'<span class="bd p">1ª opção</span>':"")+(o.sh&&o.rent&&o.ok?'<span class="bd r">$$ Melhor rentabilidade</span>':"")+'</div>'}
+  var gs=B.filter(function(bk){return bco==="0"||bk.n===bco}).map(function(bk){
+    var e=el.filter(function(o){return o.b===bk.n}),x=ne.filter(function(o){return o.b===bk.n});
+    return{n:bk.n,i:bk.info||"",w:bk.aviso||"",e:e.slice().sort(function(a,b){return b.n-a.n||(+b.rent)-(+a.rent)||b.v-a.v}),x:x.slice().sort(function(a,b){return b.n-a.n||(+b.rent)-(+a.rent)}),r:e.length?el.indexOf(e[0]):999};
+  }).sort(function(a,b){return a.r-b.r});
+  var hid=[],shown=0;
+  gs.forEach(function(g){
+    if(bco==="0"&&!g.e.length){hid.push({n:g.n,w:na[g.n]||(g.x[0]?g.x[0].st:"Sem opções nesta simulação")});return}
+    shown++;
+    var sub=na[g.n]?na[g.n]:g.e.length?g.e.length+(g.e.length>1?" opções":" opção")+" · maior liberado "+brl(Math.max.apply(null,g.e.map(function(o){return o.v}))):(g.x.length?"Nenhuma opção elegível":"Sem opções nesta simulação");
+    body+='<div class="bk"><div class="bh"><strong>'+g.n+'</strong>'+(g.i?'<span class="chip">✓ '+g.i+'</span>':'')+(g.w&&bco==="0"?'<span style="font-size:.8rem;opacity:.85">ⓘ particularidades: filtre pelo banco</span>':'')+'<span>'+sub+'</span></div>';
+    if(g.w&&bco!=="0")body+='<div class="msg w">'+g.w+'</div>';
+    if(g.e.length||g.x.length)body+='<div class="cards">'+g.e.map(card).join("")+g.x.map(card).join("")+'</div>';
+    body+='</div>';
+  });
+  if(bco==="0"&&hid.length)body+='<details class="hid"><summary>'+hid.length+(hid.length>1?" bancos sem opção":" banco sem opção")+' para esta simulação</summary><ul>'+hid.map(function(h){return '<li><b>'+h.n+'</b>: '+h.w+'</li>'}).join("")+'</ul></details>';
+  if(bco==="0"&&!shown)body='<div class="msg w" style="margin:0 0 12px">Nenhum banco gerou opções com estes dados. Confira a margem, a data de nascimento, o tipo de servidor e o prazo.</div>'+body;
+  $("res").innerHTML=body;
+  $("avisos").innerHTML=av.map(function(a){return '<div class="msg '+a[0]+'">'+a[1]+'</div>'}).join("");
+  LAST={el:el,parcela:parcela,op:op};return LAST;
+}
+var hist=[];
+function load(){try{hist=JSON.parse(localStorage.getItem("sim_hist")||"[]")}catch(e){hist=[]}}
+function save(){try{localStorage.setItem("sim_hist",JSON.stringify(hist))}catch(e){}}
+function draw(){
+  var q=($("hq").value||"").toLowerCase();$("hist").innerHTML=hist.map(function(h,i){if(q&&h.nome.toLowerCase().indexOf(q)<0)return "";return '<li><span><strong>'+h.nome+'</strong> · margem '+brl(h.parcela)+' · '+fmtD(h.op)+'<br>'+h.txt+'</span><button class="x" data-i="'+i+'" aria-label="Excluir">Excluir</button></li>'}).join("");
+  $("vazio").hidden=hist.length>0;
+}
+$("hist").addEventListener("click",function(e){var i=e.target.getAttribute("data-i");if(i!==null){hist.splice(+i,1);save();draw()}});
+$("salvar").addEventListener("click",function(){
+  var r=calc();if(!(r.parcela>0))return;
+  var o=r.el[0],cn=cvShort(),txt=cn+" · "+(o?"1ª opção: "+o.b+" "+o.n+" meses, "+brl(o.v):"Nenhuma opção elegível");
+  var nome=($("nome").value||"Sem nome").replace(/</g,"&lt;");
+  hist.unshift({nome:nome,parcela:r.parcela,op:r.op,txt:txt});hist=hist.slice(0,50);save();draw();
+});
+["margem","nasc","data","tipo","fim","pmin","cmin","tc","dmin","prio","so","pz","cat","bco","conv"].forEach(function(i){$(i).addEventListener("input",calc)});
+function cvShort(){var v=$("conv").value;return v==="tjba"?"TJBA":v==="ssa"?"Salvador":v==="siape"?"SIAPE":"GOV. Bahia"}
+function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},2200)}
+function msgText(){
+  if(!LAST||!LAST.el.length)return "";
+  var b={};LAST.el.forEach(function(o){if(!b[o.n]||o.v>b[o.n].v)b[o.n]=o});
+  var ks=Object.keys(b).map(Number).sort(function(x,y){return y-x}),nome=($("nome").value||"").trim(),v=$("conv").value;
+  var cv=v==="tjba"?"Tribunal de Justiça da Bahia":v==="ssa"?"Prefeitura de Salvador":v==="siape"?"SIAPE, servidor federal":"Governo da Bahia";
+  return (nome?"Olá, "+nome+"! 👋":"Olá! 👋")+"\n\n🎉 *Boa notícia!* Fizemos a simulação do seu *crédito consignado* ("+cv+") e você tem ofertas liberadas:\n\n💳 Parcela de *"+brl(LAST.parcela)+"* por mês\n\n"+ks.map(function(n){return "🏦 *"+b[n].b+"* · "+n+" meses\n💰 "+brl(b[n].v)+" na sua conta"}).join("\n\n")+"\n\n⏰ *Simulação válida até hoje!* Os valores mudam todos os dias.\n✅ Sujeito à análise e aprovação do banco.\n\n📲 Responda esta mensagem agora e eu garanto a sua proposta!";
+}
+function fbCopy(m){var a=document.createElement("textarea");a.value=m;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a)}
+$("copiar").addEventListener("click",function(){var m=msgText();if(!m){toast("Faça uma simulação primeiro");return}
+  var ok=function(){toast("Copiado! É só colar no WhatsApp")};
+  try{navigator.clipboard.writeText(m).then(ok,function(){fbCopy(m);ok()})}catch(e){fbCopy(m);ok()}});
+$("zap").addEventListener("click",function(){var m=msgText();if(!m){toast("Faça uma simulação primeiro");return}
+  try{window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank")}catch(e){toast("Não foi possível abrir o WhatsApp")}});
+$("imprimir").addEventListener("click",function(){try{window.print()}catch(e){toast("Use Imprimir no menu do navegador")}});
+$("limpar").addEventListener("click",function(){$("bco").value="0";$("tipo").value="e";$("pz").value="0";$("margem").value="";$("nome").value="";$("data").value=today();$("so").checked=false;calc()});
+$("hq").addEventListener("input",draw);
+$("data").value=today();
+load();draw();calc();
+</script>
+</body>
+</html>

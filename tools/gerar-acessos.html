@@ -1,0 +1,34 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gerar acessos · Calcula Fácil</title>
+<style>
+body{font:16px/1.4 system-ui,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;color:#101c36}
+h1{color:#1d4ed8}.r{display:flex;gap:8px;margin:6px 0}input{flex:1;padding:10px;border:1px solid #c3cfe8;border-radius:8px;font:inherit}
+button{padding:10px 14px;border:0;border-radius:8px;background:#1d4ed8;color:#fff;font:600 1rem system-ui;cursor:pointer}button.s{background:#f28c28}
+textarea{width:100%;height:120px;font:12px monospace;padding:8px;border:1px solid #c3cfe8;border-radius:8px}
+.n{background:#fff4e5;border-left:4px solid #f28c28;padding:10px 12px;border-radius:6px;font-size:.92rem}
+</style></head><body>
+<h1>Gerar acessos</h1>
+<p class="n">Esta página funciona só no seu computador: as senhas não são enviadas para lugar nenhum. Abra o arquivo direto no navegador, preencha, copie o resultado para o Netlify e feche.</p>
+<div id="l"></div>
+<p><button class="s" id="add">+ Adicionar pessoa</button> <button id="go">Gerar</button></p>
+<div id="out" hidden>
+<h3>1) Valor da variável <code>USERS</code></h3><textarea id="u" readonly></textarea>
+<h3>2) Valor da variável <code>AUTH_SECRET</code> (só na primeira vez; não mude depois, ou todos serão desconectados)</h3><textarea id="sec" readonly style="height:60px"></textarea>
+</div>
+<script>
+var l=document.getElementById("l");
+function row(){var d=document.createElement("div");d.className="r";d.innerHTML='<input placeholder="usuário (ex.: maria)" autocapitalize="none"><input placeholder="senha (mín. 8 caracteres)">';l.appendChild(d)}
+row();row();row();document.getElementById("add").onclick=row;
+function hex(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+async function hash(s){var sal=hex(crypto.getRandomValues(new Uint8Array(16)));
+ var k=await crypto.subtle.importKey("raw",new TextEncoder().encode(s),"PBKDF2",false,["deriveBits"]);
+ var b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(sal),iterations:150000,hash:"SHA-256"},k,256);
+ return "pbkdf2$"+sal+"$"+hex(b)}
+document.getElementById("go").onclick=async function(){
+ var o={},rs=l.querySelectorAll(".r");
+ for(var i=0;i<rs.length;i++){var v=rs[i].querySelectorAll("input"),u=v[0].value.trim().toLowerCase(),s=v[1].value;
+  if(!u&&!s)continue;if(!u||s.length<8){alert("Confira a linha "+(i+1)+": usuário e senha de pelo menos 8 caracteres.");return}
+  o[u]=await hash(s)}
+ if(!Object.keys(o).length){alert("Preencha pelo menos uma pessoa.");return}
+ document.getElementById("u").value=JSON.stringify(o);document.getElementById("sec").value=hex(crypto.getRandomValues(new Uint8Array(32)));
+ document.getElementById("out").hidden=false};
+</script></body></html>
